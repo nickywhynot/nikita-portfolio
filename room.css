@@ -250,7 +250,7 @@ article { position: relative }
 
 /* A small launch label on the right monitor, without adding a third pin.
    Coordinates follow the same 1536 × 1024 plane as the artwork. */
-.screen-launch { z-index: 2; left: 22.26%; top: 33.6%; width: 16.65%; height: 18.37%; cursor: zoom-in; min-width: 44px; min-height: 44px }
+.screen-launch { --monitor-x: 22.26%; --monitor-y: 33.6%; --monitor-w: 16.65%; --monitor-h: 18.37%; z-index: 2; left: var(--monitor-x); top: var(--monitor-y); width: var(--monitor-w); height: var(--monitor-h); cursor: zoom-in; min-width: 44px; min-height: 44px }
 .screen-launch::before {
   content: ""; position: absolute; inset: 3px; border-radius: 6px;
   opacity: 0; background: #d7bcff23; box-shadow: inset 0 0 0 1px #e6d2ff92, 0 0 18px #b58df05c;
@@ -359,7 +359,7 @@ main > header, main > .foot, main > nav, main > .intro { transition: opacity .25
   background: linear-gradient(#584361, #211828 62%, #110e15 63%); box-shadow: 0 5px 13px #180e21aa; border-top: 1px solid #766081
 }
 .monitor-caption { text-align: center; margin: 11px auto 0; color: #f1e5f7; font-size: 12px; line-height: 1.35; padding: 0 8px; text-shadow: 0 1px 7px #160c20 }
-.monitor-caption span { padding: 0 4px; opacity: .62 }
+.monitor-note-dot { padding: 0 4px; opacity: .62 }
 @media (hover: hover) {
   .monitor-return:hover { background: #392940 }
   .monitor-link:hover, .monitor-magnify:hover, .monitor-jump:not(:disabled):hover { background: #f5d6ff17 }

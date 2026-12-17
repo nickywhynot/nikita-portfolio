@@ -74,7 +74,14 @@
 
   // Keep the landing artwork and the close-up on a shared camera path.
   // This is a local screenshot, never an embedded remote store.
-  const launcher = $('.screen-launch');
+  const eidosLauncher = $('.eidos-launch');
+  const workspaceLauncher = $('.workspace-launch');
+  const eidosScreen = $('.eidos-screen');
+  const workspaceScreen = $('.workspace-view');
+  const monitorTitle = $('#monitor-title');
+  const monitorBackText = $('.monitor-return span');
+  const monitorNote = $('.monitor-note-main');
+  const monitorInstruction = $('.monitor-note-tail');
   const monitorBack = $('.monitor-return');
   const rig = $('.monitor-rig');
   const bezel = $('.monitor-bezel');
@@ -83,13 +90,22 @@
   const magnify = $('.monitor-magnify');
   const collectionJump = $('.monitor-jump');
   const collectionLabel = $('.monitor-jump span');
-  const historyKey = 'portfolioEidosMonitor';
+  const historyKey = 'portfolioMonitorRoute';
+  const legacyKey = 'portfolioEidosMonitor';
+  const eidosRoute = { mode: 'eidos' };
+  const deskRoute = { mode: 'workspace' };
   const skipCamera = () => prefersStill.matches || !room.animate;
   let shots = [];
   let wantsMonitor = false;
   let awaitingBack = false;
   let transition = 0;
   let openedAt = null;
+  let activeRoute = null;
+  let previousFocus = null;
+  const workspace = window.setupPortfolioWorkspace(
+    (id) => navigateMonitor({ mode: 'workspace', project: id }),
+    () => dismissMonitor()
+  );
 
   function collectionOffset() {
     const sourceY = Number(monitorImage.dataset.collectionY);
@@ -137,15 +153,17 @@
   monitorImage.addEventListener('load', refreshCollectionJump);
   monitorImage.addEventListener('error', imageFailed);
 
-  function cameraStart() {
+  function cameraStart(anchor) {
     const picture = room.getBoundingClientRect();
     const target = bezel.getBoundingClientRect();
     // Exact visual bounds, ignoring the minimum touch area required for small screens.
+    const style = getComputedStyle(anchor);
+    const relative = (name) => parseFloat(style.getPropertyValue(name)) / 100;
     const source = {
-      x: picture.left + picture.width * .2226,
-      y: picture.top + picture.height * .336,
-      width: picture.width * .1665,
-      height: picture.height * .1837,
+      x: picture.left + picture.width * relative('--monitor-x'),
+      y: picture.top + picture.height * relative('--monitor-y'),
+      width: picture.width * relative('--monitor-w'),
+      height: picture.height * relative('--monitor-h'),
     };
     if (!target.width || !target.height || !source.width || !source.height) return;
     const sx = target.width / source.width;
@@ -182,26 +200,55 @@
     shots = [];
   }
 
-  function showMonitor(instant = false) {
-    if (wantsMonitor) return;
+  function sameRoute(a, b) {
+    return a?.mode === b?.mode && a?.project === b?.project;
+  }
+
+  function historyRoute() {
+    const route = history.state?.[historyKey];
+    if (route?.mode === 'workspace') return workspace.has(route.project) ? route : deskRoute;
+    if (route?.mode === 'eidos' || history.state?.[legacyKey]) return eidosRoute;
+    return null;
+  }
+
+  function showMonitor(next, instant = false) {
+    if (wantsMonitor && sameRoute(activeRoute, next)) return;
+    const prior = activeRoute;
+    const opening = !monitor.open;
     wantsMonitor = true;
+    activeRoute = next;
     ++transition;
-    if (monitor.open) {
-      for (const shot of shots) if (shot.playbackRate < 0) shot.reverse();
-      return;
+    if (!opening && prior?.mode !== next.mode) cancelCamera();
+    else if (!opening) for (const shot of shots) if (shot.playbackRate < 0) shot.reverse();
+
+    const left = next.mode === 'workspace';
+    const project = workspace.get(next.project);
+    eidosScreen.hidden = left;
+    workspaceScreen.hidden = !left;
+    monitorBackText.textContent = project ? 'К проектам' : 'В комнату';
+    monitorTitle.textContent = project ? `Проект: ${project.title}` : left ? 'Рабочий стол с проектами' : 'Витрина Эйдос на рабочем мониторе';
+    monitorNote.textContent = left && !project ? 'Рабочий стол' : 'Снимок сайта';
+    monitorInstruction.textContent = left && !project ? 'Откройте любой файл' : 'Листайте внутри монитора';
+
+    if (opening) {
+      root.classList.add('monitor-open');
+      monitor.showModal();
+      openedAt = [window.innerWidth, window.innerHeight];
     }
-    root.classList.add('monitor-open');
-    monitor.showModal();
-    openedAt = [window.innerWidth, window.innerHeight];
-    setImageZoom(false, true);
-    if (monitorImage.complete && !monitorImage.naturalWidth) imageFailed();
-    if (!instant && !skipCamera()) cameraStart();
-    monitorBack.focus({ preventScroll: true });
+    const toolFocus = left ? workspace.render(next.project) : null;
+    if (!left && (opening || prior?.mode !== next.mode)) {
+      setImageZoom(false, true);
+      if (monitorImage.complete && !monitorImage.naturalWidth) imageFailed();
+    }
+    if (opening && !instant && !skipCamera()) cameraStart(left ? workspaceLauncher : eidosLauncher);
+    (opening ? monitorBack : toolFocus || monitorBack).focus({ preventScroll: true });
   }
 
   function finishMonitor() {
+    const launcher = previousFocus ?? (activeRoute?.mode === 'workspace' ? workspaceLauncher : eidosLauncher);
     monitor.close();
     cancelCamera();
+    activeRoute = null;
     root.classList.remove('monitor-open');
     awaitingBack = false;
     launcher.focus({ preventScroll: true });
@@ -218,22 +265,30 @@
     });
   }
 
+  function navigateMonitor(next, opener = null) {
+    if (sameRoute(activeRoute, next) && wantsMonitor) return;
+    if (opener) previousFocus = opener;
+    try { history.pushState({ ...history.state, [historyKey]: next }, ''); }
+    catch { /* Local previews can deny history writes. */ }
+    showMonitor(next);
+  }
+
   function dismissMonitor() {
     if (!wantsMonitor || awaitingBack) return;
-    if (history.state?.[historyKey]) {
+    if (sameRoute(historyRoute(), activeRoute)) {
       awaitingBack = true;
       history.back();
+    } else if (activeRoute?.project) {
+      showMonitor(deskRoute);
     } else {
       hideMonitor();
     }
   }
 
-  launcher.addEventListener('click', () => {
-    if (!monitor.open) {
-      try { history.pushState({ ...history.state, [historyKey]: true }, ''); } catch { /* Local previews may deny history writes. */ }
-      showMonitor();
-    }
-  });
+  eidosLauncher.addEventListener('click', () => navigateMonitor(eidosRoute, eidosLauncher));
+  document.querySelectorAll('[data-open-workspace]').forEach((opener) =>
+    opener.addEventListener('click', () => navigateMonitor(deskRoute, opener))
+  );
   monitorBack.addEventListener('click', dismissMonitor);
   monitor.addEventListener('cancel', (event) => {
     event.preventDefault();
@@ -241,7 +296,8 @@
   });
   window.addEventListener('popstate', () => {
     awaitingBack = false;
-    if (history.state?.[historyKey]) showMonitor();
+    const next = historyRoute();
+    if (next) showMonitor(next);
     else hideMonitor();
   });
   function resetCameraWhenNeeded() {
@@ -259,5 +315,6 @@
       resetCameraWhenNeeded();
     }
   });
-  if (history.state?.[historyKey]) showMonitor(true);
+  const resumed = historyRoute();
+  if (resumed) showMonitor(resumed, true);
 })();

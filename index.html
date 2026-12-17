@@ -6,12 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#201a2a">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Комната Никиты. Сайты, Telegram-боты и CRM. Загляните в монитор с витриной Эйдос или включите вечерний свет.">
+  <meta name="description" content="Комната Никиты. Сайты, Telegram-боты и CRM. Проекты на левом мониторе, витрина Эйдос на правом и вечерний свет в комнате.">
   <title>Никита · Комната разработчика</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="room.jpg" as="image">
-  <link rel="stylesheet" href="room.css?v=eidos-collection-2">
-  <script defer src="room.js?v=eidos-collection-2"></script>
+  <link rel="stylesheet" href="room.css?v=workspace-1">
+  <link rel="stylesheet" href="workspace.css?v=workspace-1">
+  <script defer src="projects.js?v=workspace-1"></script>
+  <script defer src="workspace.js?v=workspace-1"></script>
+  <script defer src="room.js?v=workspace-1"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,6 +34,15 @@
     <symbol id="code" viewBox="0 0 24 24"><path d="m6.5 7-5 5 5 5m11-10 5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.4"/><path d="M12 17v3m-4 0h8"/></symbol>
     <symbol id="eidos" viewBox="0 0 24 24"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></symbol>
+    <symbol id="workspace-search-icon" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.1"/><path d="m15.1 15.1 4.7 4.7"/></symbol>
+    <symbol id="workspace-folder-icon" viewBox="0 0 24 24"><path d="M3.3 7.5h6.05l2.4 2.45h8.2a1.05 1.05 0 0 1 1.05 1.05v7a1.2 1.2 0 0 1-1.2 1.2H4.4A1.4 1.4 0 0 1 3 17.8V8.03a.5.5 0 0 1 .3-.53Z"/><path d="M3 9.5V6.25c0-.69.56-1.25 1.25-1.25h4.5l2.4 2.5H19c.55 0 1 .45 1 1v1.45"/></symbol>
+    <symbol id="workspace-file-icon" viewBox="0 0 56 60">
+      <path d="M15.2 4.5H33l13.3 13v32.8A5.2 5.2 0 0 1 41 55.5H15.2A5.2 5.2 0 0 1 10 50.3V9.7a5.2 5.2 0 0 1 5.2-5.2Z" fill="var(--doc-color,#d7c6f5)" stroke="var(--doc-edge,#e7dcff)" stroke-width="1.15"/>
+      <path d="M33 4.6v9.2c0 2.3 1.4 3.8 3.7 3.8h9.4Z" fill="#fff" fill-opacity=".52"/>
+      <rect x="16.8" y="24.8" width="22.6" height="15.3" rx="2.8" fill="#33254c" fill-opacity=".7"/>
+      <path d="M16.8 29.5h22.6" stroke="#f8efff" stroke-opacity=".43"/>
+      <path d="M20.2 27.1h1m1.7 0h1m1.7 0h1M21 45h14" stroke="#fff9ff" stroke-opacity=".68" stroke-linecap="round"/>
+    </symbol>
   </svg>
   <main>
     <header>
@@ -133,7 +145,8 @@
           <rect class="caret" x="226" y="497" width="3" height="6" fill="#efc7ff"/>
           <g class="dust" fill="#fff6d5"></g>
         </svg>
-        <button type="button" class="spot screen-launch" aria-label="Правый монитор: посмотреть витрину Эйдос" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true"><span>Посмотреть Эйдос</span><svg class="icon"><use href="#out"/></svg></span></button>
+        <button type="button" class="spot screen-launch workspace-launch" data-open-workspace aria-label="Левый монитор: открыть проекты" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true"><span>Открыть проекты</span><svg class="icon"><use href="#out"/></svg></span></button>
+        <button type="button" class="spot screen-launch eidos-launch" aria-label="Правый монитор: посмотреть витрину Эйдос" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true"><span>Посмотреть Эйдос</span><svg class="icon"><use href="#out"/></svg></span></button>
         <button type="button" class="spot self" data-sheet="about" aria-label="Персонаж: обо мне" aria-haspopup="dialog"><span class="pin"><span class="label">Обо мне</span></span></button>
         <button type="button" class="spot light" aria-label="Вечерний свет" aria-pressed="false"><span class="pin"><span class="label">Вечерний свет</span></span></button>
       </div>
@@ -144,7 +157,7 @@
       </div>
     </div>
     <nav aria-label="Разделы комнаты">
-      <button type="button" data-sheet="projects" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#monitor"/></svg>Работы</button>
+      <button type="button" data-open-workspace aria-haspopup="dialog" aria-controls="monitor-view"><svg class="icon" aria-hidden="true"><use href="#monitor"/></svg>Работы</button>
       <button type="button" data-sheet="about" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Обо мне</button>
       <button type="button" data-sheet="brand" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#eidos"/></svg>Эйдос</button>
     </nav>
@@ -159,27 +172,59 @@
   <dialog id="monitor-view" class="monitor-view" aria-labelledby="monitor-title">
     <div class="monitor-shade" aria-hidden="true"></div>
     <div class="monitor-top">
-      <button class="monitor-return" type="button" autofocus><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg>В комнату</button>
+      <button class="monitor-return" type="button" autofocus><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg><span>В комнату</span></button>
     </div>
     <div class="monitor-stage">
       <figure class="monitor-rig">
         <h2 id="monitor-title" class="sr-only">Витрина Эйдос на рабочем мониторе</h2>
         <div class="monitor-bezel">
           <div class="monitor-panel">
-            <div class="monitor-chrome">
-              <div class="monitor-address"><span class="monitor-status" aria-hidden="true"></span><span>eidosbrand.ru</span></div>
-              <button type="button" class="monitor-jump" aria-controls="monitor-screen" disabled><svg class="icon" aria-hidden="true"><use href="#arrow-vertical"/></svg><span>К коллекции</span></button>
-              <button type="button" class="monitor-magnify" aria-label="Увеличить снимок сайта" aria-pressed="false" aria-controls="monitor-screen" title="Увеличить снимок сайта"><svg class="icon" aria-hidden="true"><use href="#zoom-in"/></svg></button>
-              <a class="monitor-link" href="https://eidosbrand.ru/" target="_blank" rel="noopener noreferrer">Открыть сайт<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <div class="eidos-screen">
+              <div class="monitor-chrome">
+                <div class="monitor-address"><span class="monitor-status" aria-hidden="true"></span><span>eidosbrand.ru</span></div>
+                <button type="button" class="monitor-jump" aria-controls="monitor-screen" disabled><svg class="icon" aria-hidden="true"><use href="#arrow-vertical"/></svg><span>К коллекции</span></button>
+                <button type="button" class="monitor-magnify" aria-label="Увеличить снимок сайта" aria-pressed="false" aria-controls="monitor-screen" title="Увеличить снимок сайта"><svg class="icon" aria-hidden="true"><use href="#zoom-in"/></svg></button>
+                <a class="monitor-link" href="https://eidosbrand.ru/" target="_blank" rel="noopener noreferrer">Открыть сайт<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+              <div class="monitor-screen" id="monitor-screen" tabindex="0" role="region" aria-label="Снимок главной страницы Эйдос с прокруткой">
+                <img src="eidos-collection.webp?v=eidos-collection-1" width="1440" height="2880" data-collection-y="668" alt="Главная страница Эйдос и коллекция сменных вкладышей для Kindle" decoding="async" draggable="false">
+                <p class="monitor-image-error" hidden>Не удалось загрузить снимок. Витрина доступна по кнопке «Открыть сайт».</p>
+              </div>
             </div>
-            <div class="monitor-screen" id="monitor-screen" tabindex="0" role="region" aria-label="Снимок главной страницы Эйдос с прокруткой">
-              <img src="eidos-collection.webp?v=eidos-collection-1" width="1440" height="2880" data-collection-y="668" alt="Главная страница Эйдос и коллекция сменных вкладышей для Kindle" decoding="async" draggable="false">
-              <p class="monitor-image-error" hidden>Не удалось загрузить снимок. Витрина доступна по кнопке «Открыть сайт».</p>
+            <div class="workspace-view" hidden>
+              <div class="monitor-chrome workspace-desktop-chrome">
+                <div class="workspace-location"><svg class="icon" aria-hidden="true"><use href="#workspace-folder-icon"/></svg><span>Проекты</span></div>
+                <span class="workspace-count" aria-live="polite"></span>
+                <label class="workspace-search">
+                  <svg class="icon" aria-hidden="true"><use href="#workspace-search-icon"/></svg>
+                  <span class="sr-only">Поиск по названию или сфере</span>
+                  <input type="search" placeholder="Найти проект" autocomplete="off" spellcheck="false">
+                </label>
+              </div>
+              <section class="workspace-surface" aria-label="Рабочий стол с проектами">
+                <div class="workspace-files-scroll" tabindex="0" role="region" aria-label="Файлы с проектами, список с прокруткой">
+                  <div class="workspace-files"></div>
+                  <p class="workspace-empty" hidden></p>
+                </div>
+                <div class="workspace-status"><span>Рабочий стол</span><span>Демо-проекты</span></div>
+              </section>
+              <div class="monitor-chrome workspace-browser-chrome" hidden>
+                <button class="workspace-previous" type="button" aria-label="Назад к проектам" title="Назад к проектам"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+                <div class="workspace-tab"><b></b><small></small></div>
+                <button type="button" class="workspace-magnify monitor-magnify" aria-label="Увеличить снимок проекта" aria-pressed="false" aria-controls="workspace-preview" title="Увеличить снимок проекта"><svg class="icon" aria-hidden="true"><use href="#zoom-in"/></svg></button>
+                <a class="workspace-out monitor-link" target="_blank" rel="noopener noreferrer">Открыть демо<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+              <div class="workspace-browser" hidden>
+                <div class="monitor-screen workspace-preview" id="workspace-preview" tabindex="0" role="region" aria-label="Снимки проекта с прокруткой">
+                  <div class="workspace-shots"></div>
+                  <p class="workspace-unavailable" hidden>Снимок недоступен. Посмотреть проект можно по кнопке «Открыть демо».</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
         <div class="monitor-stand" aria-hidden="true"></div>
-        <figcaption class="monitor-caption">Снимок сайта <span aria-hidden="true">·</span> Листайте внутри монитора</figcaption>
+        <figcaption class="monitor-caption"><span class="monitor-note-main">Снимок сайта</span><span class="monitor-note-dot" aria-hidden="true">·</span><span class="monitor-note-tail">Листайте внутри монитора</span></figcaption>
       </figure>
     </div>
   </dialog>
@@ -189,18 +234,6 @@
       <h2 id="sheet-title">Привет, я Никита.</h2>
       <p>Я разработчик. Вместе с командой делаю сайты, Telegram-ботов и CRM. Люблю, когда можно открыть проект и сразу попробовать его в деле.</p>
       <a class="action" href="https://t.me/nickywhynot" target="_blank" rel="noopener noreferrer">Написать в Telegram<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-    </div>
-  </template>
-  <template id="projects">
-    <div class="detail-art screens"></div>
-    <div class="copy">
-      <h2 id="sheet-title">Мои работы</h2>
-      <p>Три концепта редизайна. Каждый можно открыть и попробовать прямо в браузере.</p>
-      <div class="list">
-        <a href="https://nickywhynot.github.io/saunavtomske-redesign/?v=fbeaeab" target="_blank" rel="noopener noreferrer"><span>Сауны Томска<small>Выбор зала и расчёт стоимости</small></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-        <a href="https://nickywhynot.github.io/vkipo-redesign/catalog.html" target="_blank" rel="noopener noreferrer"><span>КИПО<small>Сравнение специальностей</small></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-        <a href="https://nickywhynot.github.io/a2spa-redesign/programs.html" target="_blank" rel="noopener noreferrer"><span>A2SPA<small>Подбор спа-программы</small></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
     </div>
   </template>
   <template id="brand">
