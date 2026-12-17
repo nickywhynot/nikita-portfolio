@@ -92,19 +92,25 @@
   const collectionLabel = $('.monitor-jump span');
   const historyKey = 'portfolioMonitorRoute';
   const legacyKey = 'portfolioEidosMonitor';
+  const parentEntryKey = 'portfolioParentEntry';
+  const entryLengthKey = 'portfolioEntryLength';
   const eidosRoute = { mode: 'eidos' };
   const deskRoute = { mode: 'workspace' };
   const skipCamera = () => prefersStill.matches || !room.animate;
   let shots = [];
   let wantsMonitor = false;
-  let awaitingBack = false;
+  let awaitingBack = null;
   let transition = 0;
   let openedAt = null;
   let activeRoute = null;
   let previousFocus = null;
   const workspace = window.setupPortfolioWorkspace(
     (id) => navigateMonitor({ mode: 'workspace', project: id }),
-    () => dismissMonitor()
+    () => dismissMonitor(),
+    (mode) => {
+      monitorNote.textContent = mode === 'live' ? 'Демо сайта' : 'Снимок сайта';
+      monitorInstruction.textContent = mode === 'live' ? 'Оригинал доступен в новой вкладке' : 'Листайте внутри монитора';
+    }
   );
 
   function collectionOffset() {
@@ -247,10 +253,10 @@
   function finishMonitor() {
     const launcher = previousFocus ?? (activeRoute?.mode === 'workspace' ? workspaceLauncher : eidosLauncher);
     monitor.close();
+    workspace.detachLive();
     cancelCamera();
     activeRoute = null;
     root.classList.remove('monitor-open');
-    awaitingBack = false;
     launcher.focus({ preventScroll: true });
   }
 
@@ -266,22 +272,70 @@
   }
 
   function navigateMonitor(next, opener = null) {
-    if (sameRoute(activeRoute, next) && wantsMonitor) return;
+    if (awaitingBack || (sameRoute(activeRoute, next) && wantsMonitor)) return;
     if (opener) previousFocus = opener;
-    try { history.pushState({ ...history.state, [historyKey]: next }, ''); }
-    catch { /* Local previews can deny history writes. */ }
+    try {
+      const current = window.navigation?.currentEntry;
+      const state = { ...history.state, [historyKey]: next, [parentEntryKey]: current?.key ?? null };
+      history.pushState(state, '');
+      history.replaceState({ ...state, [entryLengthKey]: history.length }, '');
+    } catch { /* Local previews can deny history writes. */ }
     showMonitor(next);
+  }
+
+  function applyRoute(next) {
+    if (next) showMonitor(next);
+    else hideMonitor();
+  }
+
+  function normalizeRoute(next) {
+    const state = { ...history.state };
+    delete state[parentEntryKey];
+    delete state[entryLengthKey];
+    delete state[legacyKey];
+    if (next) state[historyKey] = next;
+    else delete state[historyKey];
+    try { history.replaceState(state, ''); } catch { /* Local preview. */ }
+    applyRoute(next);
   }
 
   function dismissMonitor() {
     if (!wantsMonitor || awaitingBack) return;
-    if (sameRoute(historyRoute(), activeRoute)) {
-      awaitingBack = true;
+    const outgoing = activeRoute;
+    const parent = outgoing?.project ? deskRoute : null;
+    const state = history.state;
+    const owned = sameRoute(historyRoute(), outgoing);
+    const nav = window.navigation;
+    const prior = nav?.entries().find(entry =>
+      entry.key === state?.[parentEntryKey] &&
+      entry.url === location.href &&
+      entry.index < nav.currentEntry.index
+    );
+    const request = { parent };
+    awaitingBack = request;
+    if (outgoing?.project) workspace.detachLive();
+    // Update the visible screen immediately, independently of any child or
+    // top-level history traversal. Esc and both buttons use this same path.
+    applyRoute(parent);
+
+    const fallback = () => {
+      if (awaitingBack !== request) return;
+      awaitingBack = null;
+      normalizeRoute(parent);
+    };
+    if (owned && prior) {
+      // Traverse to the exact top-level entry, skipping any pages visited
+      // inside the demo iframe's own session history.
+      try {
+        const traversal = nav.traverseTo(prior.key);
+        traversal.committed.catch(() => null);
+        traversal.finished.then(fallback, fallback);
+      } catch { fallback(); }
+    } else if (owned && state?.[entryLengthKey] === history.length) {
       history.back();
-    } else if (activeRoute?.project) {
-      showMonitor(deskRoute);
+      setTimeout(fallback, 315);
     } else {
-      hideMonitor();
+      fallback();
     }
   }
 
@@ -295,10 +349,11 @@
     dismissMonitor();
   });
   window.addEventListener('popstate', () => {
-    awaitingBack = false;
+    const request = awaitingBack;
+    awaitingBack = null;
     const next = historyRoute();
-    if (next) showMonitor(next);
-    else hideMonitor();
+    if (request && !sameRoute(next, request.parent)) normalizeRoute(request.parent);
+    else applyRoute(next);
   });
   function resetCameraWhenNeeded() {
     if (!monitor.open) return;

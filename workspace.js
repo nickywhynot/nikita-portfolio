@@ -2,6 +2,8 @@
   'use strict';
   const ns = 'http://www.w3.org/2000/svg';
   const idPattern = /^[a-z0-9][a-z0-9-]*$/;
+  const liveOrigin = 'https://nickywhynot.github.io';
+  const livePath = /^\/[A-Za-z0-9][A-Za-z0-9._-]{0,98}\/$/;
   const imagePattern = /^projects\/[a-z0-9][a-z0-9_.-]*\.(webp|png|jpe?g)$/i;
   const details = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
   const projects = new Map();
@@ -21,7 +23,7 @@
     projects.set(raw.id, { ...raw, url, shots });
   }
 
-  window.setupPortfolioWorkspace = function setupPortfolioWorkspace(openProject, dismissProject) {
+  window.setupPortfolioWorkspace = function setupPortfolioWorkspace(openProject, dismissProject, modeChanged) {
     const $ = (selector) => document.querySelector(selector);
     const deskChrome = $('.workspace-desktop-chrome');
     const desk = $('.workspace-surface');
@@ -37,6 +39,11 @@
     const preview = $('.workspace-preview');
     const shots = $('.workspace-shots');
     const unavailable = $('.workspace-unavailable');
+    const live = $('.workspace-live');
+    const loading = $('.workspace-loading');
+    const demoButton = $('.workspace-mode-demo');
+    const shotButton = $('.workspace-mode-shot');
+    const modeHelp = $('.workspace-mode-help');
     const address = $('.workspace-tab small');
     const title = $('.workspace-tab b');
     const outbound = $('.workspace-out');
@@ -46,6 +53,10 @@
     const normalize = (value) => String(value ?? '').normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g, 'е');
     let active = null;
     let desktopScroll = 0;
+    let mode = '';
+    let readySnapshot = null;
+    let frame = null;
+    let wait = 0;
 
     function vector(id) {
       const svg = document.createElementNS(ns, 'svg');
@@ -113,6 +124,102 @@
     }
     zoom.addEventListener('click', () => setMagnified(!preview.classList.contains('is-magnified')));
 
+    function canPlay(item) {
+      // Only a published repository root in the verified catalog can be framed.
+      return item && item.live !== false &&
+        item.url.origin === liveOrigin &&
+        livePath.test(item.url.pathname) &&
+        !item.url.search && !item.url.hash &&
+        !/^\/nikita-portfolio\/$/i.test(item.url.pathname);
+    }
+
+    function detachLive() {
+      clearTimeout(wait);
+      if (frame) frame.remove();
+      frame = null;
+      loading.hidden = true;
+    }
+
+    function mountLive(item) {
+      detachLive();
+      loading.hidden = false;
+      const element = document.createElement('iframe');
+      element.title = `Интерактивное демо проекта «${item.title}»`;
+      // These demos share an origin with the portfolio: never grant same-origin
+      // along with scripts. No forms, popups, downloads, or parent navigation.
+      element.setAttribute('sandbox', 'allow-scripts');
+      element.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; clipboard-read 'none'; clipboard-write 'none'; fullscreen 'none'");
+      element.referrerPolicy = 'no-referrer';
+      element.addEventListener('load', () => {
+        if (frame !== element) return;
+        clearTimeout(wait);
+        loading.hidden = true;
+      }, { once: true });
+      // A load event is not proof that a cross-origin document accepted framing.
+      // Keep the screenshot and the external link available in both cases.
+      element.src = item.url.href;
+      frame = element;
+      live.append(frame);
+      wait = setTimeout(() => { loading.hidden = true; }, 5400);
+    }
+
+    function buildSnapshot(item) {
+      if (readySnapshot === item.id) return;
+      readySnapshot = item.id;
+      const fragment = document.createDocumentFragment();
+      for (const [i, shot] of item.shots.entries()) {
+        const figure = document.createElement('figure');
+        const image = document.createElement('img');
+        image.width = shot.width;
+        image.height = shot.height;
+        image.alt = shot.alt || `Снимок сайта «${item.title}»`;
+        image.decoding = 'async';
+        image.loading = i === 0 ? 'eager' : 'lazy';
+        image.draggable = false;
+        image.addEventListener('error', () => {
+          if (!figure.isConnected) return;
+          figure.hidden = true;
+          if (!shots.querySelector('figure:not([hidden])')) {
+            unavailable.hidden = false;
+            zoom.disabled = true;
+            shots.hidden = true;
+          }
+        });
+        image.src = shot.src + '?v=workspace-1';
+        figure.append(image);
+        fragment.append(figure);
+      }
+      shots.replaceChildren(fragment);
+      unavailable.hidden = item.shots.length > 0;
+      zoom.disabled = shots.hidden = !item.shots.length;
+      setMagnified(false, true);
+    }
+
+    function selectMode(next, item = projects.get(active)) {
+      if (!item) return;
+      const playable = canPlay(item);
+      const target = next === 'live' && playable ? 'live' : 'snapshot';
+      if (mode === target && (target !== 'live' || frame)) return;
+      mode = target;
+      const showingDemo = mode === 'live';
+      live.hidden = !showingDemo;
+      preview.hidden = zoom.hidden = showingDemo;
+      demoButton.disabled = !playable;
+      demoButton.setAttribute('aria-pressed', String(showingDemo));
+      shotButton.setAttribute('aria-pressed', String(!showingDemo));
+      modeHelp.textContent = !playable
+        ? (typeof item.liveReason === 'string' ? item.liveReason : 'Демо доступно в новой вкладке')
+        : (showingDemo ? 'Если не открылось, выберите «Снимок»' : 'Листайте снимок внутри экрана');
+      if (showingDemo) mountLive(item);
+      else {
+        detachLive();
+        buildSnapshot(item);
+      }
+      modeChanged?.(mode);
+    }
+    demoButton.addEventListener('click', () => selectMode('live'));
+    shotButton.addEventListener('click', () => selectMode('snapshot'));
+
     function render(id) {
       const item = projects.get(id);
       const prior = active;
@@ -120,6 +227,10 @@
       desk.hidden = deskChrome.hidden = Boolean(item);
       browser.hidden = browserChrome.hidden = !item;
       active = item?.id ?? null;
+      detachLive();
+      mode = '';
+      readySnapshot = null;
+      shots.replaceChildren();
       if (!item) {
         folder.scrollTop = desktopScroll;
         const returned = buttons.get(prior);
@@ -130,36 +241,10 @@
       address.textContent = item.url.hostname + item.url.pathname;
       outbound.href = item.url.href;
       preview.setAttribute('aria-label', `Снимки проекта «${item.title}», доступны для прокрутки`);
-      const fragment = document.createDocumentFragment();
-      for (const [i, shot] of item.shots.entries()) {
-        const frame = document.createElement('figure');
-        const image = document.createElement('img');
-        image.width = shot.width;
-        image.height = shot.height;
-        image.alt = shot.alt || `Снимок сайта «${item.title}»`;
-        image.decoding = 'async';
-        image.loading = i === 0 ? 'eager' : 'lazy';
-        image.draggable = false;
-        image.addEventListener('error', () => {
-          if (!frame.isConnected) return;
-          frame.hidden = true;
-          if (!shots.querySelector('figure:not([hidden])')) {
-            unavailable.hidden = false;
-            zoom.disabled = true;
-            shots.hidden = true;
-          }
-        });
-        image.src = shot.src + '?v=workspace-1';
-        frame.append(image);
-        fragment.append(frame);
-      }
-      shots.replaceChildren(fragment);
-      unavailable.hidden = item.shots.length > 0;
-      zoom.disabled = shots.hidden = !item.shots.length;
-      setMagnified(false, true);
+      selectMode('live', item);
       return previous;
     }
 
-    return { render, has: (id) => projects.has(id), get: (id) => projects.get(id) };
+    return { render, detachLive, has: (id) => projects.has(id), get: (id) => projects.get(id) };
   };
 })();

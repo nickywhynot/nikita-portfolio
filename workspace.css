@@ -105,3 +105,33 @@
   .workspace-desktop-chrome, .workspace-browser-chrome { min-height: 47px }
   .workspace-previous { height: 40px }
 }
+
+/* The physical bezel is the same size in both modes. The webpage scrolls inside it. */
+.workspace-browser { width: 100%; aspect-ratio: 16 / 9; display: grid; grid-template-rows: auto minmax(0,1fr); overflow: hidden }
+.workspace-mode-row {
+  display: flex; align-items: center; gap: clamp(7px,1.3cqw,14px);
+  padding: 2px clamp(4px,.95cqw,12px); border-bottom: 1px solid #e7d6fa21; background: #211a2a
+}
+.workspace-mode { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: #16111f; border: 1px solid #c9a7ea26 }
+.workspace-mode button {
+  min-height: 34px; padding: 0 clamp(8px,1.1cqw,13px); border-radius: 5px;
+  color: #e6d9f0; font-size: clamp(11px,1.4cqw,13px); font-weight: 640; outline-offset: -2px; white-space: nowrap
+}
+.workspace-mode button[aria-pressed="true"] { background: #e4d3f6; color: #261b33; box-shadow: inset 0 1px 0 #fff8 }
+.workspace-mode button:disabled { opacity: .43; cursor: default }
+.workspace-mode-help { min-width: 0; color: #d7c8e3; font-size: clamp(10px,1.3cqw,12px); line-height: 1.15; overflow: hidden; text-overflow: ellipsis }
+.workspace-browser .workspace-preview { aspect-ratio: auto; height: 100% }
+.workspace-live { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #191420 }
+.workspace-live iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff }
+.workspace-live iframe:focus-visible { outline: 2px solid #e8ceff; outline-offset: -2px }
+.workspace-loading {
+  position: absolute; z-index: 1; inset: 0; display: grid; place-items: center;
+  background: #221a2c; color: #e7daf3; font-size: clamp(12px,1.7cqw,15px); pointer-events: none
+}
+@media (hover: hover) {
+  .workspace-mode button:not([aria-pressed="true"],:disabled):hover { background: #e7ceff1c }
+}
+@container (max-width: 360px) {
+  .workspace-mode-row { gap: 7px }
+  .workspace-mode button { min-height: 36px }
+}

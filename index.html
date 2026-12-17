@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; frame-src https://nickywhynot.github.io; form-action 'none'; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#201a2a">
   <meta name="robots" content="noindex, nofollow">
@@ -11,10 +11,10 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="room.jpg" as="image">
   <link rel="stylesheet" href="room.css?v=workspace-1">
-  <link rel="stylesheet" href="workspace.css?v=workspace-1">
+  <link rel="stylesheet" href="workspace.css?v=workspace-demo-1">
   <script defer src="projects.js?v=workspace-1"></script>
-  <script defer src="workspace.js?v=workspace-1"></script>
-  <script defer src="room.js?v=workspace-1"></script>
+  <script defer src="workspace.js?v=workspace-demo-1"></script>
+  <script defer src="room.js?v=workspace-demo-1"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -215,6 +215,16 @@
                 <a class="workspace-out monitor-link" target="_blank" rel="noopener noreferrer">Открыть демо<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
               </div>
               <div class="workspace-browser" hidden>
+                <div class="workspace-mode-row">
+                  <div class="workspace-mode" role="group" aria-label="Режим просмотра проекта">
+                    <button class="workspace-mode-demo" type="button" aria-controls="workspace-live" aria-pressed="false">Демо</button>
+                    <button class="workspace-mode-shot" type="button" aria-controls="workspace-preview" aria-pressed="false">Снимок</button>
+                  </div>
+                  <span class="workspace-mode-help"></span>
+                </div>
+                <div class="workspace-live" id="workspace-live" hidden>
+                  <span class="workspace-loading" role="status" hidden>Открываю демо…</span>
+                </div>
                 <div class="monitor-screen workspace-preview" id="workspace-preview" tabindex="0" role="region" aria-label="Снимки проекта с прокруткой">
                   <div class="workspace-shots"></div>
                   <p class="workspace-unavailable" hidden>Снимок недоступен. Посмотреть проект можно по кнопке «Открыть демо».</p>
