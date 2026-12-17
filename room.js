@@ -5,7 +5,6 @@
   const motion = $('.motion');
   const scale = $('.scale');
   const light = $('.light');
-  const kitten = $('.kitten');
   const sheet = $('dialog');
   const screen = $('.viewport');
   const room = $('.room');
@@ -42,18 +41,10 @@
   light.addEventListener('click', () => {
     const isNight = root.classList.toggle('evening');
     light.setAttribute('aria-pressed', String(isNight));
-    $('.light .label').textContent = isNight ? 'Утренний свет' : 'Вечерний свет';
+    const lightLabel = isNight ? 'Утренний свет' : 'Вечерний свет';
+    $('.light .label').textContent = lightLabel;
+    light.setAttribute('aria-label', lightLabel);
     $('meta[name="theme-color"]').content = isNight ? '#191127' : '#201a2a';
-  });
-
-  let meowTimeout;
-  let purr = 0;
-  const phrases = ['Мур!', 'Мяу!', 'Мр-р-р…'];
-  kitten.addEventListener('click', () => {
-    $('.purr').textContent = phrases[purr++ % phrases.length];
-    kitten.classList.add('says');
-    clearTimeout(meowTimeout);
-    meowTimeout = setTimeout(() => kitten.classList.remove('says'), 1650);
   });
 
   function showDetail(button) {
@@ -77,7 +68,6 @@
     const wasZoomed = root.classList.contains('enlarged');
     root.classList.toggle('enlarged', zoomed);
     label(scale, zoomed ? 'Показать всю комнату' : 'Рассмотреть комнату');
-    $('.hint span').textContent = zoomed ? 'Листай в стороны' : 'Нажимай на предметы';
     if (zoomed) centerRoom();
     else if (wasZoomed) screen.scrollLeft = 0;
   }

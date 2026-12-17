@@ -40,7 +40,7 @@ header > *, .tools { pointer-events: auto }
 }
 .contact { height: 44px; padding: 0 16px 0 19px; border-radius: 24px }
 .contact svg, .action svg { width: 17px; height: 17px; transition: transform .3s var(--ease) }
-.foot { bottom: var(--bottom) }
+.foot { bottom: var(--bottom); justify-content: flex-end }
 .hint { min-height: 40px; padding: 0 16px; border-radius: 24px; font-size: 13px }
 .hint svg { width: 18px; height: 18px; stroke: var(--accent) }
 .control, .exit { width: 44px; height: 44px; border-radius: 100%; transition: background .2s, transform .2s }
@@ -60,7 +60,9 @@ noscript { position: absolute; z-index: 6; left: 10%; right: 10%; bottom: 20%; p
 .lamp-light { animation: light 4.8s ease-in-out infinite alternate }
 .moonlight { animation: light 3.9s -.5s ease-in-out infinite alternate-reverse }
 .leds { animation: light 2.4s -.5s ease-in-out infinite alternate }
-.fan { animation: spin 3.5s linear infinite }
+/* The SVG parent projects each rotor onto the photographed, stationary LED rim. */
+.pc-rotor { transform-box: view-box; transform-origin: 0 0; animation: pc-spin 1.86s linear infinite }
+.pc-fan + .pc-fan .pc-rotor { animation-duration: 1.69s }
 .steam { filter: blur(1.35px) }
 .steam path { animation: coffee 4.5s linear infinite; stroke-dasharray: 31 130; opacity: 0 }
 .steam path:nth-child(2) { animation-delay: -1.6s }
@@ -68,7 +70,7 @@ noscript { position: absolute; z-index: 6; left: 10%; right: 10%; bottom: 20%; p
 .caret { animation: blink 1.5s step-end infinite }
 .glint { animation: gleam 9s 1.3s ease-in-out infinite; opacity: 0 }
 .dust circle { opacity: 0; animation: drift var(--period) var(--delay) ease-in-out infinite }
-@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes pc-spin { to { transform: rotate(360deg) } }
 @keyframes light { 0% { opacity: .08 } 100% { opacity: .89 } }
 @keyframes coffee {
   0% { stroke-dashoffset: 34; opacity: 0 }
@@ -105,7 +107,6 @@ noscript { position: absolute; z-index: 6; left: 10%; right: 10%; bottom: 20%; p
 }
 .pin::before,.pin::after { content:""; position: absolute; width: 43%; height: 2px; border-radius: 4px; background: currentColor; transition: transform .4s var(--ease) }
 .pin::after { transform: rotate(90deg) }
-.light .pin::before,.light .pin::after { display: none }
 .light .pin { background: #3c2343c9 }
 .light .icon { width: 62%; height: 62%; stroke-width: 2.2 }
 .label, .purr {
@@ -188,7 +189,6 @@ button:active, .contact:active, .action:active { opacity: .83 }
   .label { font-size: 12px; padding: 8px 10px }
   .steam { filter: blur(.6px) }
   .steam path { stroke-width: 5px }
-  .fan { stroke-width: 4.5px }
 }
 @media (max-height: 529px) {
   :root { --top: max(7px,env(safe-area-inset-top)); --bottom: max(7px,env(safe-area-inset-bottom)); --gutter: 10px }
@@ -238,4 +238,14 @@ article { position: relative }
 .paused *, .paused *::before, .paused *::after { transition-duration: 0s !important }
 @media (prefers-reduced-motion: reduce) {
   :root:not(.opted-in) *, :root:not(.opted-in) *::after, :root:not(.opted-in) *::before, :root:not(.opted-in) dialog::backdrop { animation: none !important; transition-duration: 0s !important }
+}
+
+/* Desktop artwork reaches every edge; image and SVG use the same coordinates.
+   Keep the uncropped portrait composition on mobile. */
+@media (min-aspect-ratio: 6/5) and (hover: hover) and (pointer: fine), (min-width: 1024px) and (min-aspect-ratio: 6/5) {
+  main { height: 100vh; height: 100dvh; min-height: 0 }
+  main::before, main::after { display: none }
+  .viewport { display: block; inset: 0 }
+  .room { width: 100%; height: 100%; aspect-ratio: auto; box-shadow: none }
+  .art { object-fit: fill }
 }

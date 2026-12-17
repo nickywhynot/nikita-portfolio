@@ -40,9 +40,9 @@
       <p>Делаю сайты, ботов и CRM.</p>
     </div>
     <div class="viewport">
-      <div class="room" role="group" aria-label="Моя комната. Нажимайте на предметы">
+      <div class="room" role="group" aria-label="Комната Никиты">
         <img class="art" src="room.jpg" width="1536" height="1024" fetchpriority="high" draggable="false" alt="Никита в наушниках между рабочим столом и витриной Эйдос. На полке пиксельный кот, рядом с компьютером стоит чашка кофе.">
-        <svg class="fx" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="fx" viewBox="0 0 1536 1024" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <radialGradient id="warm"><stop stop-color="#fff5bb" stop-opacity=".85"/><stop offset=".36" stop-color="#ffab51" stop-opacity=".48"/><stop offset="1" stop-color="#ff8d24" stop-opacity="0"/></radialGradient>
             <radialGradient id="glow"><stop stop-color="#fff1fd" stop-opacity=".92"/><stop offset=".27" stop-color="#e6a1ff" stop-opacity=".5"/><stop offset="1" stop-color="#bd71ff" stop-opacity="0"/></radialGradient>
@@ -59,6 +59,39 @@
             </mask>
             <linearGradient id="glint"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".38"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
             <clipPath id="packs"><rect x="961" y="386" width="94" height="173" rx="8"/><rect x="1064" y="386" width="94" height="173" rx="8"/><rect x="1167" y="386" width="94" height="173" rx="8"/></clipPath>
+            <radialGradient id="pc-fan-well" cx="50%" cy="50%" r="50%">
+              <stop stop-color="#311c49" stop-opacity=".85"/>
+              <stop offset=".7" stop-color="#39205b" stop-opacity=".77"/>
+              <stop offset=".92" stop-color="#4f2e75" stop-opacity=".59"/>
+              <stop offset="1" stop-color="#583279" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="pc-fan-blade-light" x1="13" y1="-18" x2="20" y2="5" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ca9bf6"/>
+              <stop offset=".36" stop-color="#a36bd5"/>
+              <stop offset="1" stop-color="#694391"/>
+            </linearGradient>
+            <radialGradient id="pc-fan-shine" cx="2%" cy="60%" r="71%">
+              <stop stop-color="#eab9ff" stop-opacity=".58"/>
+              <stop offset="1" stop-color="#de9bff" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pc-fan-hub-light" cx="37%" cy="35%" r="72%">
+              <stop stop-color="#5a427a"/>
+              <stop offset=".7" stop-color="#34214d"/>
+              <stop offset="1" stop-color="#28173c"/>
+            </radialGradient>
+            <g id="pc-fan-blade">
+              <path d="M5.2-4.7C10.8-7.3 13-13.6 12.4-21.4C15.9-20.2 19.7-17.1 22.2-12.4C26.7-1.6 17 5 7.2 6.1Z" fill="url(#pc-fan-blade-light)"/>
+              <path d="M7.1-4.6C12-9.1 13.6-14.9 13.1-20.3" fill="none" stroke="#f0c7ff" stroke-opacity=".44" stroke-width=".75" stroke-linecap="round"/>
+            </g>
+            <g id="pc-fan-blades">
+              <use href="#pc-fan-blade"/><use href="#pc-fan-blade" transform="rotate(72)"/>
+              <use href="#pc-fan-blade" transform="rotate(144)"/><use href="#pc-fan-blade" transform="rotate(216)"/>
+              <use href="#pc-fan-blade" transform="rotate(288)"/>
+            </g>
+            <g id="pc-fan-front">
+              <circle r="25.2" fill="url(#pc-fan-shine)"/>
+              <circle r="9.3" fill="url(#pc-fan-hub-light)" stroke="#ab7bc9" stroke-opacity=".32" stroke-width=".8"/>
+            </g>
           </defs>
           <rect class="dusk" width="1536" height="1024" fill="url(#dusk)" mask="url(#lit)"/>
           <g class="night-lights">
@@ -75,9 +108,16 @@
             <ellipse cx="341" cy="262" rx="159" ry="17" transform="rotate(3 341 262)"/>
             <ellipse cx="1330" cy="324" rx="88" ry="14"/>
           </g>
-          <g stroke="#ffeaff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">
-            <g transform="translate(551 705) scale(.57 1)"><circle class="fan" r="27" stroke-dasharray="17 36 6 111"/></g>
-            <g transform="translate(551 774) scale(.57 1)"><circle class="fan" r="27" stroke-dasharray="6 111 17 36"/></g>
+          <!-- Project flat rotors onto the oblique fan faces; the photo's LED rings stay still. -->
+          <g class="pc-fan" transform="matrix(.47 .02 -.087 1 551.3 704.9)">
+            <circle r="26.8" fill="url(#pc-fan-well)"/>
+            <g transform="rotate(13)"><g class="pc-rotor"><use href="#pc-fan-blades"/></g></g>
+            <use href="#pc-fan-front"/>
+          </g>
+          <g class="pc-fan" transform="matrix(.47 .02 -.087 1 550.8 773.8)">
+            <circle r="26.8" fill="url(#pc-fan-well)"/>
+            <g transform="rotate(47)"><g class="pc-rotor"><use href="#pc-fan-blades"/></g></g>
+            <use href="#pc-fan-front"/>
           </g>
           <g class="steam" fill="none" stroke="#fff4e0" stroke-linecap="round" opacity=".75">
             <path d="M199 566C183 543 220 547 199 519S205 482 206 473" stroke-width="3.5"/>
@@ -88,17 +128,11 @@
           <rect class="caret" x="226" y="497" width="3" height="6" fill="#efc7ff"/>
           <g class="dust" fill="#fff6d5"></g>
         </svg>
-        <button type="button" class="spot desk" data-sheet="projects" aria-label="Мониторы: посмотреть работы" aria-haspopup="dialog"><span class="pin"><span class="label">Мои работы</span></span></button>
         <button type="button" class="spot self" data-sheet="about" aria-label="Персонаж: обо мне" aria-haspopup="dialog"><span class="pin"><span class="label">Обо мне</span></span></button>
-        <button type="button" class="spot packs" data-sheet="brand" aria-label="Витрина: проект Эйдос" aria-haspopup="dialog"><span class="pin"><span class="label">Эйдос</span></span></button>
-        <button type="button" class="spot light" aria-label="Вечерний свет" aria-pressed="false"><span class="pin"><svg class="icon day" aria-hidden="true"><use href="#moon"/></svg><svg class="icon night" aria-hidden="true"><use href="#sun"/></svg><span class="label">Вечерний свет</span></span></button>
-        <button type="button" class="spot kitten" aria-label="Погладить кота"><span class="purr">Мур!</span></button>
-        <button type="button" class="spot portrait" data-sheet="about" aria-label="Портрет: обо мне" aria-haspopup="dialog"></button>
-        <button type="button" class="spot sign" data-sheet="brand" aria-label="Открыть витрину Эйдос" aria-haspopup="dialog"></button>
+        <button type="button" class="spot light" aria-label="Вечерний свет" aria-pressed="false"><span class="pin"><span class="label">Вечерний свет</span></span></button>
       </div>
     </div>
     <div class="foot">
-      <div class="hint"><svg class="icon" aria-hidden="true"><use href="#pointer"/></svg><span>Нажимай на предметы</span></div>
       <div class="tools">
         <button type="button" class="control motion" aria-label="Приостановить анимации" title="Приостановить анимации"><svg class="icon moving" aria-hidden="true"><use href="#pause"/></svg><svg class="icon still" aria-hidden="true"><use href="#play"/></svg></button>
         <button type="button" class="control scale" aria-label="Рассмотреть комнату" title="Рассмотреть комнату"><svg class="icon overview" aria-hidden="true"><use href="#expand"/></svg><svg class="icon closeup" aria-hidden="true"><use href="#back"/></svg></button>
