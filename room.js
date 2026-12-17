@@ -15,6 +15,60 @@
     button.title = text;
   };
 
+  // The room copy is local. The selected language is shareable in the URL.
+  const languagePanel = $('.language-switch');
+  const languageOptions = [...languagePanel.querySelectorAll('[data-language]')];
+  const translationAttributes = { 'data-en-aria': 'aria-label', 'data-en-title': 'title',
+    'data-en-alt': 'alt', 'data-en-content': 'content' };
+  const translatable = '[data-en],[data-en-aria],[data-en-title],[data-en-alt],[data-en-content],[data-localized-control]';
+  const translationRoots = [document, ...[...document.querySelectorAll('template')].map(template => template.content)];
+  const translations = translationRoots.flatMap(container => [...container.querySelectorAll(translatable)]).map(element => ({
+    element,
+    text: element.hasAttribute('data-en') ? [element.textContent, element.getAttribute('data-en')] : null,
+    attrs: Object.entries(translationAttributes).filter(([attr]) => element.hasAttribute(attr))
+      .map(([source, attr]) => [attr, element.getAttribute(attr), element.getAttribute(source)]),
+  }));
+  function readLanguage() {
+    return new URL(location.href).searchParams.get('lang') === 'en' ? 'en' : 'ru';
+  }
+  const motionText = {
+    ru: { evening: 'Вечерний свет', morning: 'Утренний свет', zoom: 'Рассмотреть комнату', wide: 'Показать всю комнату' },
+    en: { evening: 'Evening light', morning: 'Morning light', zoom: 'Zoom into the room', wide: 'Show the full room' },
+  };
+  let language = readLanguage();
+  function syncMotionLabels() {
+    const words = motionText[language];
+    const lightLabel = root.classList.contains('evening') ? words.morning : words.evening;
+    $('.light .label').textContent = lightLabel;
+    light.setAttribute('aria-label', lightLabel);
+    label(scale, root.classList.contains('enlarged') ? words.wide : words.zoom);
+  }
+  function applyLanguage(next, updateAddress = false) {
+    language = next;
+    root.lang = next;
+    const en = Number(next === 'en');
+    for (const { element, text, attrs } of translations) {
+      if (text) element.textContent = text[en];
+      for (const [attribute, ru, english] of attrs) element.setAttribute(attribute, en ? english : ru);
+      if (element.hasAttribute('data-localized-control')) element.lang = next;
+    }
+    for (const button of languageOptions) button.setAttribute('aria-pressed', String(button.dataset.language === next));
+    syncMotionLabels();
+    if (updateAddress) {
+      const url = new URL(location.href);
+      if (en) url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      try { history.replaceState(history.state, '', url.href); } catch { /* Local previews. */ }
+    }
+  }
+  for (const button of languageOptions) button.addEventListener('click', () => applyLanguage(button.dataset.language, true));
+  window.addEventListener('popstate', () => {
+    const next = readLanguage();
+    if (next !== language) applyLanguage(next);
+  });
+  applyLanguage(language);
+  languagePanel.hidden = false;
+
   // Warm floating specks in the window light, in artwork coordinates.
   const dust = $('.dust');
   for (let i = 0; i < 17; i++) {
@@ -32,9 +86,7 @@
   light.addEventListener('click', () => {
     const isNight = root.classList.toggle('evening');
     light.setAttribute('aria-pressed', String(isNight));
-    const lightLabel = isNight ? 'Утренний свет' : 'Вечерний свет';
-    $('.light .label').textContent = lightLabel;
-    light.setAttribute('aria-label', lightLabel);
+    syncMotionLabels();
     $('meta[name="theme-color"]').content = isNight ? '#191127' : '#201a2a';
   });
 
@@ -58,7 +110,7 @@
   function setZoom(zoomed) {
     const wasZoomed = root.classList.contains('enlarged');
     root.classList.toggle('enlarged', zoomed);
-    label(scale, zoomed ? 'Показать всю комнату' : 'Рассмотреть комнату');
+    syncMotionLabels();
     if (zoomed) centerRoom();
     else if (wasZoomed) screen.scrollLeft = 0;
   }

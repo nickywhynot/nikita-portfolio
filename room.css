@@ -380,3 +380,40 @@ main > header, main > .foot, main > nav, main > .intro { transition: opacity .25
   .monitor-link, .monitor-magnify, .monitor-jump { min-height: 40px }
 }
 @media (scripting: none) { .monitor-view { display: none } }
+
+/* A wall-switch plate sits beside the contact button, not on the artwork. */
+.header-dials { display: flex; align-items: center; gap: clamp(6px, .7vw, 13px); flex-shrink: 0 }
+.language-switch {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 3px 4px 3px 8px; min-height: 44px;
+  color: #2a1c35; background: linear-gradient(155deg,#f9f1fb,#ddcfe8);
+  border: 1px solid #fff9; border-radius: 12px;
+  box-shadow: inset 0 1px 1px #fff, 0 2px 0 #84718e, 0 5px 12px #29173242;
+}
+.language-switch[hidden] { display: none }
+.language-title { font-size: 11px; font-weight: 720; line-height: 1; letter-spacing: .01em }
+.language-rocker {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: #afa0b6;
+  box-shadow: inset 0 1px 3px #24152f5c;
+}
+.language-option {
+  min-width: 39px; min-height: 36px; border-radius: 6px; padding: 0 6px;
+  font-size: 12px; font-weight: 760; line-height: 1; color: #2b2034;
+  background: linear-gradient(#eee5f2,#d8cae0); box-shadow: inset 0 1px 0 #fff8,0 1px 1px #29163155;
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.language-option[aria-pressed="true"] { color: #fff; background: #3a284d; box-shadow: inset 0 2px 4px #190e28aa }
+.language-option:focus-visible { outline: 2px solid #f6d2ff; outline-offset: -3px }
+@media (hover: hover) { .language-option[aria-pressed="false"]:hover { background: #fff7ff } }
+@media (max-width: 510px) {
+  .language-switch { padding: 2px 3px; min-height: 42px; gap: 0 }
+  .language-title { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  .language-option { min-width: 33px; padding: 0 4px; min-height: 35px }
+  .header-dials .contact { padding: 0 10px 0 11px; gap: 5px }
+  .header-dials .contact .icon { width: 13px; height: 13px }
+}
+@media (max-width: 355px) {
+  header .wordmark { gap: 4px; font-size: 15px }
+  header .wordmark svg { width: 22px; height: 22px }
+  .header-dials { gap: 5px }
+  .header-dials .contact { font-size: 12px; padding: 0 8px; }
+}

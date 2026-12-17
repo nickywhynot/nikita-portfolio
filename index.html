@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#201a2a">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Комната Никиты. Сайты, Telegram-боты и CRM. Проекты на левом мониторе, витрина Эйдос на правом и вечерний свет в комнате.">
-  <title>Никита · Комната разработчика</title>
+  <meta name="description" data-en-content="Nikita’s room. I build websites, Telegram bots and CRM systems. Explore my projects on the left monitor and Eidos on the right." content="Комната Никиты. Сайты, Telegram-боты и CRM. Проекты на левом мониторе, витрина Эйдос на правом и вечерний свет в комнате.">
+  <title data-en="Nikita · Developer’s Room">Никита · Комната разработчика</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="room.jpg" as="image">
-  <link rel="stylesheet" href="room.css?v=monitor-close-1">
+  <link rel="stylesheet" href="room.css?v=room-language-1">
   <link rel="stylesheet" href="workspace.css?v=workspace-demo-1">
   <script defer src="projects.js?v=workspace-1"></script>
   <script defer src="workspace.js?v=workspace-demo-1"></script>
-  <script defer src="room.js?v=monitor-close-1"></script>
+  <script defer src="room.js?v=room-language-1"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -46,19 +46,28 @@
   </svg>
   <main>
     <header>
-      <a class="wordmark" href="https://t.me/nickywhynot" target="_blank" rel="noopener noreferrer" aria-label="Никита в Telegram, @nickywhynot">
+      <a class="wordmark" href="https://t.me/nickywhynot" target="_blank" rel="noopener noreferrer" aria-label="Никита в Telegram, @nickywhynot" data-en-aria="Nikita on Telegram, @nickywhynot">
         <svg viewBox="0 0 34 31" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 23.8C7.2 16.4 8.6 7.8 12.9 6.8s2.2 17.7 6.6 17.2C24.8 23.3 26.4 8.4 28 4.7" stroke-width="5"/><path d="M28.5 23.5h.3" stroke-width="5.6"/></svg>
         <span>nickywhynot</span>
       </a>
-      <a class="contact" href="https://t.me/nickywhynot" target="_blank" rel="noopener noreferrer">Написать<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="header-dials">
+        <div class="language-switch" role="group" aria-label="Язык сайта" data-en-aria="Site language" hidden>
+          <span class="language-title" data-en="Language">Язык</span>
+          <div class="language-rocker">
+            <button type="button" class="language-option" data-language="ru" aria-pressed="true" aria-label="Русский" data-en-aria="Switch to Russian" title="Русский" data-en-title="Switch to Russian">RU</button>
+            <button type="button" class="language-option" data-language="en" aria-pressed="false" aria-label="Переключить сайт на английский" data-en-aria="English" title="Английский язык" data-en-title="English">EN</button>
+          </div>
+        </div>
+        <a class="contact" href="https://t.me/nickywhynot" target="_blank" rel="noopener noreferrer"><span data-en="Contact">Написать</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
     </header>
     <div class="intro">
-      <h1>Привет, я <em>Никита.</em></h1>
-      <p>Делаю сайты, ботов и CRM.</p>
+      <h1><span data-en="Hi, I’m">Привет, я</span> <em data-en="Nikita.">Никита.</em></h1>
+      <p data-en="I build websites, bots, and CRM systems.">Делаю сайты, ботов и CRM.</p>
     </div>
     <div class="viewport">
-      <div class="room" role="group" aria-label="Комната Никиты">
-        <img class="art" src="room.jpg" width="1536" height="1024" fetchpriority="high" draggable="false" alt="Никита в наушниках между рабочим столом и витриной Эйдос. На полке пиксельный кот, рядом с компьютером стоит чашка кофе.">
+      <div class="room" role="group" aria-label="Комната Никиты" data-en-aria="Nikita’s room">
+        <img class="art" src="room.jpg" width="1536" height="1024" fetchpriority="high" draggable="false" alt="Никита в наушниках между рабочим столом и витриной Эйдос. На полке пиксельный кот, рядом с компьютером стоит чашка кофе." data-en-alt="Nikita in headphones between his desk and the Eidos display. A pixel cat sits on the shelf and a cup of coffee is next to the computer.">
         <svg class="fx" viewBox="0 0 1536 1024" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <radialGradient id="warm"><stop stop-color="#fff5bb" stop-opacity=".85"/><stop offset=".36" stop-color="#ffab51" stop-opacity=".48"/><stop offset="1" stop-color="#ff8d24" stop-opacity="0"/></radialGradient>
@@ -145,9 +154,9 @@
           <rect class="caret" x="226" y="497" width="3" height="6" fill="#efc7ff"/>
           <g class="dust" fill="#fff6d5"></g>
         </svg>
-        <button type="button" class="spot screen-launch workspace-launch" data-open-workspace aria-label="Левый монитор: открыть проекты" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true"><span>Открыть проекты</span><svg class="icon"><use href="#out"/></svg></span></button>
-        <button type="button" class="spot screen-launch eidos-launch" aria-label="Правый монитор: посмотреть витрину Эйдос" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true"><span>Посмотреть Эйдос</span><svg class="icon"><use href="#out"/></svg></span></button>
-        <button type="button" class="spot self" data-sheet="about" aria-label="Персонаж: обо мне" aria-haspopup="dialog"><span class="pin"><span class="label">Обо мне</span></span></button>
+        <button type="button" class="spot screen-launch workspace-launch" data-open-workspace aria-label="Левый монитор: открыть проекты" data-en-aria="Left monitor: open projects" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true"><span><span data-en="Open projects">Открыть проекты</span></span><svg class="icon"><use href="#out"/></svg></span></button>
+        <button type="button" class="spot screen-launch eidos-launch" aria-label="Правый монитор: посмотреть витрину Эйдос" data-en-aria="Right monitor: explore Eidos" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true"><span><span data-en="Explore Eidos">Посмотреть Эйдос</span></span><svg class="icon"><use href="#out"/></svg></span></button>
+        <button type="button" class="spot self" data-sheet="about" aria-label="Персонаж: обо мне" data-en-aria="Character: about me" aria-haspopup="dialog"><span class="pin"><span class="label" data-en="About me">Обо мне</span></span></button>
         <button type="button" class="spot light" aria-label="Вечерний свет" aria-pressed="false"><span class="pin"><span class="label">Вечерний свет</span></span></button>
       </div>
     </div>
@@ -156,24 +165,24 @@
         <button type="button" class="control scale" aria-label="Рассмотреть комнату" title="Рассмотреть комнату"><svg class="icon overview" aria-hidden="true"><use href="#expand"/></svg><svg class="icon closeup" aria-hidden="true"><use href="#back"/></svg></button>
       </div>
     </div>
-    <nav aria-label="Разделы комнаты">
-      <button type="button" data-open-workspace aria-haspopup="dialog" aria-controls="monitor-view"><svg class="icon" aria-hidden="true"><use href="#monitor"/></svg>Работы</button>
-      <button type="button" data-sheet="about" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Обо мне</button>
-      <button type="button" data-sheet="brand" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#eidos"/></svg>Эйдос</button>
+    <nav aria-label="Разделы комнаты" data-en-aria="Room navigation">
+      <button type="button" data-open-workspace aria-haspopup="dialog" aria-controls="monitor-view"><svg class="icon" aria-hidden="true"><use href="#monitor"/></svg><span data-en="Projects">Работы</span></button>
+      <button type="button" data-sheet="about" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span data-en="About me">Обо мне</span></button>
+      <button type="button" data-sheet="brand" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#eidos"/></svg><span data-en="Eidos">Эйдос</span></button>
     </nav>
     <noscript>Включите JavaScript для взаимодействия с комнатой или <a href="https://eidosbrand.ru/">откройте витрину Эйдос</a>.</noscript>
   </main>
   <dialog class="project-sheet" aria-labelledby="sheet-title">
     <article>
-      <button type="button" class="exit" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+      <button type="button" class="exit" aria-label="Закрыть" data-en-aria="Close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
       <div class="detail"></div>
     </article>
   </dialog>
-  <dialog id="monitor-view" class="monitor-view" aria-labelledby="monitor-title">
+  <dialog lang="ru" id="monitor-view" class="monitor-view" aria-labelledby="monitor-title">
     <div class="monitor-shade" aria-hidden="true"></div>
     <div class="monitor-stage">
       <figure class="monitor-rig">
-        <button class="monitor-close" type="button" aria-label="Закрыть монитор" title="Закрыть монитор" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+        <button class="monitor-close" type="button" data-localized-control aria-label="Закрыть монитор" data-en-aria="Close monitor" title="Закрыть монитор" data-en-title="Close monitor" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
         <h2 id="monitor-title" class="sr-only">Витрина Эйдос на рабочем мониторе</h2>
         <div class="monitor-bezel">
           <div class="monitor-panel">
@@ -239,17 +248,17 @@
   <template id="about">
     <div class="detail-art avatar"></div>
     <div class="copy">
-      <h2 id="sheet-title">Привет, я Никита.</h2>
-      <p>Я разработчик. Вместе с командой делаю сайты, Telegram-ботов и CRM. Люблю, когда можно открыть проект и сразу попробовать его в деле.</p>
-      <a class="action" href="https://t.me/nickywhynot" target="_blank" rel="noopener noreferrer">Написать в Telegram<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <h2 id="sheet-title" data-en="Hi, I’m Nikita.">Привет, я Никита.</h2>
+      <p data-en="I’m a software developer. My team and I build websites, Telegram bots, and CRM systems. I like projects you can open and try for yourself right away.">Я разработчик. Вместе с командой делаю сайты, Telegram-ботов и CRM. Люблю, когда можно открыть проект и сразу попробовать его в деле.</p>
+      <a class="action" href="https://t.me/nickywhynot" target="_blank" rel="noopener noreferrer"><span data-en="Message me on Telegram">Написать в Telegram</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </template>
   <template id="brand">
     <div class="detail-art products"></div>
     <div class="copy">
-      <h2 id="sheet-title">Эйдос</h2>
-      <p>Для бренда сменных вкладышей я сделал интерактивную витрину. В ней можно потянуть за бегунок упаковки и рассмотреть дизайн прямо на экране.</p>
-      <a class="action" href="https://eidosbrand.ru/" target="_blank" rel="noopener noreferrer">Открыть витрину<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <h2 id="sheet-title" data-en="Eidos">Эйдос</h2>
+      <p data-en="I built an interactive storefront for a brand that makes interchangeable inserts. You can unzip the packaging and inspect the design right on the screen.">Для бренда сменных вкладышей я сделал интерактивную витрину. В ней можно потянуть за бегунок упаковки и рассмотреть дизайн прямо на экране.</p>
+      <a class="action" href="https://eidosbrand.ru/" target="_blank" rel="noopener noreferrer"><span data-en="Open the storefront">Открыть витрину</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </template>
 </body>
