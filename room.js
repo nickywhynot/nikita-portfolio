@@ -5,7 +5,8 @@
   const motion = $('.motion');
   const scale = $('.scale');
   const light = $('.light');
-  const sheet = $('dialog');
+  const sheet = $('.project-sheet');
+  const monitor = $('#monitor-view');
   const screen = $('.viewport');
   const room = $('.room');
   const prefersStill = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -74,9 +75,174 @@
   scale.addEventListener('click', () => setZoom(!root.classList.contains('enlarged')));
   canPan.addEventListener('change', () => setZoom(false));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !sheet.open && root.classList.contains('enlarged')) {
+    if (event.key === 'Escape' && !sheet.open && !monitor.open && root.classList.contains('enlarged')) {
       setZoom(false);
       scale.focus({ preventScroll: true });
     }
   });
+
+
+  // Keep the landing artwork and the close-up on a shared camera path.
+  // This is a local screenshot, never an embedded remote store.
+  const launcher = $('.screen-launch');
+  const monitorBack = $('.monitor-return');
+  const rig = $('.monitor-rig');
+  const bezel = $('.monitor-bezel');
+  const monitorScreen = $('.monitor-screen');
+  const monitorImage = $('.monitor-screen img');
+  const magnify = $('.monitor-magnify');
+  const historyKey = 'portfolioEidosMonitor';
+  const skipCamera = () => prefersStill.matches || root.classList.contains('paused') || !room.animate;
+  let shots = [];
+  let wantsMonitor = false;
+  let awaitingBack = false;
+  let transition = 0;
+  let openedAt = null;
+
+  function setImageZoom(on) {
+    const centerX = (monitorScreen.scrollLeft + monitorScreen.clientWidth / 2) / Math.max(1, monitorImage.clientWidth);
+    const centerY = (monitorScreen.scrollTop + monitorScreen.clientHeight / 2) / Math.max(1, monitorImage.clientHeight);
+    monitorScreen.classList.toggle('is-magnified', on);
+    magnify.setAttribute('aria-pressed', String(on));
+    magnify.querySelector('use').setAttribute('href', on ? '#zoom-out' : '#zoom-in');
+    label(magnify, on ? 'Показать снимок целиком по ширине' : 'Увеличить снимок сайта');
+    if (on) {
+      monitorScreen.scrollLeft = centerX * monitorImage.clientWidth - monitorScreen.clientWidth / 2;
+      monitorScreen.scrollTop = centerY * monitorImage.clientHeight - monitorScreen.clientHeight / 2;
+    } else {
+      monitorScreen.scrollLeft = 0;
+      monitorScreen.scrollTop = 0;
+    }
+  }
+  magnify.addEventListener('click', () => setImageZoom(!monitorScreen.classList.contains('is-magnified')));
+
+  function imageFailed() {
+    monitorImage.hidden = true;
+    magnify.disabled = true;
+    $('.monitor-image-error').hidden = false;
+  }
+  monitorImage.addEventListener('error', imageFailed);
+
+  function cameraStart() {
+    const picture = room.getBoundingClientRect();
+    const target = bezel.getBoundingClientRect();
+    // Exact visual bounds, ignoring the minimum touch area required for small screens.
+    const source = {
+      x: picture.left + picture.width * .2226,
+      y: picture.top + picture.height * .336,
+      width: picture.width * .1665,
+      height: picture.height * .1837,
+    };
+    if (!target.width || !target.height || !source.width || !source.height) return;
+    const sx = target.width / source.width;
+    const sy = target.height / source.height;
+    const cameraX = target.left - picture.left - (source.x - picture.left) * sx;
+    const cameraY = target.top - picture.top - (source.y - picture.top) * sy;
+    const stageX = source.x - target.left;
+    const stageY = source.y - target.top;
+    const time = { duration: 780, fill: 'both' };
+    const travel = { ...time, easing: 'cubic-bezier(.27,.75,.19,1)' };
+    shots = [
+      room.animate([
+        { transformOrigin: '0 0', transform: 'translate(0px,0px) scale(1,1)' },
+        { transformOrigin: '0 0', transform: `translate(${cameraX}px,${cameraY}px) scale(${sx},${sy})` },
+      ], travel),
+      rig.animate([
+        { transform: `translate(${stageX}px,${stageY}px) scale(${1/sx},${1/sy})` },
+        { transform: 'translate(0px,0px) scale(1,1)' },
+      ], travel),
+      rig.animate([
+        { opacity: 0 }, { opacity: 0, offset: .19 }, { opacity: 1, offset: .82 }, { opacity: 1 },
+      ], time),
+      $('.monitor-shade').animate([
+        { opacity: 0 }, { opacity: 0, offset: .09 }, { opacity: 1, offset: .86 }, { opacity: 1 },
+      ], time),
+      $('.monitor-top').animate([
+        { opacity: 0 }, { opacity: 0, offset: .47 }, { opacity: 1, offset: .82 }, { opacity: 1 },
+      ], time),
+    ];
+  }
+
+  function cancelCamera() {
+    for (const shot of shots) shot.cancel();
+    shots = [];
+  }
+
+  function showMonitor(instant = false) {
+    if (wantsMonitor) return;
+    wantsMonitor = true;
+    ++transition;
+    if (monitor.open) {
+      for (const shot of shots) if (shot.playbackRate < 0) shot.reverse();
+      return;
+    }
+    root.classList.add('monitor-open');
+    monitor.showModal();
+    openedAt = [window.innerWidth, window.innerHeight];
+    setImageZoom(false);
+    if (monitorImage.complete && !monitorImage.naturalWidth) imageFailed();
+    if (!instant && !skipCamera()) cameraStart();
+    monitorBack.focus({ preventScroll: true });
+  }
+
+  function finishMonitor() {
+    monitor.close();
+    cancelCamera();
+    root.classList.remove('monitor-open');
+    awaitingBack = false;
+    launcher.focus({ preventScroll: true });
+  }
+
+  function hideMonitor() {
+    if (!monitor.open || !wantsMonitor) return;
+    wantsMonitor = false;
+    const turn = ++transition;
+    if (!shots.length || skipCamera()) { finishMonitor(); return; }
+    for (const shot of shots) if (shot.playbackRate >= 0) shot.reverse();
+    Promise.all(shots.map(shot => shot.finished.catch(() => null))).then(() => {
+      if (!wantsMonitor && turn === transition && monitor.open) finishMonitor();
+    });
+  }
+
+  function dismissMonitor() {
+    if (!wantsMonitor || awaitingBack) return;
+    if (history.state?.[historyKey]) {
+      awaitingBack = true;
+      history.back();
+    } else {
+      hideMonitor();
+    }
+  }
+
+  launcher.addEventListener('click', () => {
+    if (!monitor.open) {
+      try { history.pushState({ ...history.state, [historyKey]: true }, ''); } catch { /* Local previews may deny history writes. */ }
+      showMonitor();
+    }
+  });
+  monitorBack.addEventListener('click', dismissMonitor);
+  monitor.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    dismissMonitor();
+  });
+  window.addEventListener('popstate', () => {
+    awaitingBack = false;
+    if (history.state?.[historyKey]) showMonitor();
+    else hideMonitor();
+  });
+  function resetCameraWhenNeeded() {
+    if (!monitor.open) return;
+    cancelCamera();
+    if (!wantsMonitor) finishMonitor();
+  }
+  prefersStill.addEventListener('change', (event) => {
+    if (event.matches) resetCameraWhenNeeded();
+  });
+  window.addEventListener('resize', () => {
+    if (!monitor.open || !openedAt) return;
+    if (Math.abs(window.innerWidth - openedAt[0]) > 25 || Math.abs(window.innerHeight - openedAt[1]) > 45) {
+      resetCameraWhenNeeded();
+    }
+  });
+  if (history.state?.[historyKey]) showMonitor(true);
 })();

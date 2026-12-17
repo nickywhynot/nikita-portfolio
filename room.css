@@ -249,3 +249,122 @@ article { position: relative }
   .room { width: 100%; height: 100%; aspect-ratio: auto; box-shadow: none }
   .art { object-fit: fill }
 }
+
+
+/* No extra pin: the actual monitor surface is the trigger. Coordinates follow
+   the 1536 × 1024 original and the same scaling rules as the artwork. */
+.screen-launch { left: 22.26%; top: 33.6%; width: 16.65%; height: 18.37%; cursor: zoom-in; min-width: 44px; min-height: 44px }
+.screen-launch::before {
+  content: ""; position: absolute; inset: 3px; border-radius: 6px;
+  opacity: 0; background: #d7bcff23; box-shadow: inset 0 0 0 1px #e6d2ff92, 0 0 18px #b58df05c;
+  transition: opacity .25s ease; pointer-events: none
+}
+.screen-label {
+  position: absolute; left: 48%; top: -4px; display: flex; align-items: center; gap: 7px;
+  padding: 7px 10px 7px 12px; border-radius: 40px; background: #241a32f2; border: 1px solid #fff3;
+  box-shadow: 0 3px 14px #2214314f; font-size: 13px; font-weight: 580; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, -90%); transition: opacity .22s, transform .22s; pointer-events: none
+}
+.screen-label .icon { width: 13px; height: 13px }
+.screen-launch:focus-visible::before { opacity: 1 }
+.screen-launch:focus-visible .screen-label { opacity: 1; transform: translate(-50%, -100%) }
+@media (hover: hover) {
+  .screen-launch:hover::before { opacity: 1 }
+  .screen-launch:hover .screen-label { opacity: 1; transform: translate(-50%, -100%) }
+}
+.screen-launch:active::before { opacity: 1 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.monitor-open { overflow: hidden; overscroll-behavior: contain }
+.monitor-open .fx * { animation-play-state: paused }
+.monitor-open .screen-launch::before, .monitor-open .screen-label { visibility: hidden }
+.monitor-view {
+  inset: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+  border-radius: 0; isolation: isolate; background: transparent; color: var(--ink); box-shadow: none;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain
+}
+.monitor-view[open], .monitor-view[open]::backdrop { animation: none }
+.monitor-view::backdrop { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none }
+.monitor-shade {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, #21122c5e 0%, #181120bc 59%, #140e1ae8 100%)
+}
+.monitor-top {
+  position: fixed; top: max(16px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left));
+  z-index: 3; margin: 0
+}
+.monitor-return {
+  display: inline-flex; gap: 8px; align-items: center; padding: 0 17px 0 12px; min-height: 44px;
+  border: 1px solid #e8d5fa4a; border-radius: 28px; background: #20192dec; font-size: 14px; font-weight: 630;
+  box-shadow: 0 6px 22px #110c1f46; transition: background .2s ease
+}
+.monitor-return .icon { width: 18px; height: 18px }
+.monitor-stage {
+  display: grid; place-items: center; min-height: 100%;
+  padding: calc(max(16px, env(safe-area-inset-top)) + 54px) max(16px, env(safe-area-inset-right))
+    max(13px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))
+}
+.monitor-rig { width: min(1070px, 100%, max(286px,calc(167dvh - 254px))); margin: 0; position: relative; transform-origin: 0 0 }
+.monitor-bezel {
+  position: relative; padding: clamp(5px,1vw,12px) clamp(5px,1vw,12px) clamp(10px,1.5vw,19px);
+  border: 1px solid #9182a2; border-bottom-color: #3c3048; border-radius: clamp(12px,1.6vw,23px);
+  background: linear-gradient(132deg, #393041, #27202f 21%, #151019 70%, #352a40);
+  box-shadow: inset 0 1px 0 #f4e3ff52, inset 0 -2px 1px #15111b, 0 0 56px #d0a3ff23, 0 24px 62px #120a1a99
+}
+.monitor-bezel::after {
+  content: ""; position: absolute; bottom: 4px; right: 7.3%; width: 4px; height: 4px; border-radius: 50%;
+  background: #dabcff; box-shadow: 0 0 6px #b692ff
+}
+.monitor-panel { min-width: 0; overflow: hidden; border-radius: clamp(6px,1vw,12px); border: 1px solid #110f15; background: #191420; box-shadow: 0 0 0 1px #c3adcf22 }
+.monitor-chrome {
+  display: flex; align-items: center; gap: clamp(3px,.8vw,11px); padding: 3px clamp(4px,.9vw,11px);
+  border-bottom: 1px solid #3c3444; background: linear-gradient(180deg,#302938,#251f2d)
+}
+.monitor-address {
+  display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; border: 1px solid #dbb8fa2b; border-radius: 8px;
+  background: #19141f; color: #eee3f5; font: 520 clamp(10px,1.6vw,13px)/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 8px clamp(6px,1vw,11px)
+}
+.monitor-address span + span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.monitor-status { flex: 0 0 5px; height: 5px; border-radius: 50%; background: #c9abeb; opacity: .8 }
+.monitor-link, .monitor-magnify { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; min-height: 44px; transition: background .2s }
+.monitor-link { padding: 0 clamp(5px,.9vw,12px); gap: 5px; color: #fff3ff; font-weight: 650; font-size: clamp(11px,1.8vw,13px) }
+.monitor-link .icon { width: 13px; height: 13px }
+.monitor-magnify { width: 44px; color: #e5d7ee }
+.monitor-magnify .icon { width: 17px; height: 17px }
+.monitor-chrome :focus-visible { outline-offset: -2px }
+.monitor-screen { overflow: auto; width: 100%; aspect-ratio: 16 / 9; background: #1b1427; scrollbar-width: thin; scrollbar-color: #80718b #251d2d; overscroll-behavior: contain }
+.monitor-screen:focus-visible { outline: 2px solid #dac1ff; outline-offset: -2px }
+.monitor-screen img { display: block; width: 100%; max-width: none; height: auto; user-select: none; -webkit-user-select: none }
+.monitor-screen.is-magnified img { width: max(149%, 780px) }
+.monitor-screen img[hidden] { display: none }
+.monitor-magnify:disabled { opacity: .38; cursor: default }
+.monitor-image-error { margin: 14px; max-width: 36ch; color: #eadcf4; font-size: 13px; line-height: 1.4 }
+.monitor-stand { position: relative; z-index: -1; width: 26%; height: clamp(24px,6.6dvh,66px); margin: 0 auto; isolation: isolate }
+.monitor-stand::before {
+  content: ""; position: absolute; inset: -11% 31% 9%; border: 1px solid #4f405a; border-top: 0; transform: perspective(450px) rotateX(-15deg);
+  background: linear-gradient(90deg, #332839, #1d1723 10%, #33283d 50%, #18131b); box-shadow: inset 0 12px 13px #15101bc9
+}
+.monitor-stand::after {
+  content: ""; position: absolute; inset: auto -6% 0; height: 23%; border-radius: 50% 50% 15% 15%;
+  background: linear-gradient(#584361, #211828 62%, #110e15 63%); box-shadow: 0 5px 13px #180e21aa; border-top: 1px solid #766081
+}
+.monitor-caption { text-align: center; margin: 11px auto 0; color: #f1e5f7; font-size: 12px; line-height: 1.35; padding: 0 8px; text-shadow: 0 1px 7px #160c20 }
+.monitor-caption span { padding: 0 4px; opacity: .62 }
+@media (hover: hover) {
+  .monitor-return:hover { background: #392940 }
+  .monitor-link:hover, .monitor-magnify:hover { background: #f5d6ff17 }
+}
+@media (max-width: 530px) {
+  .monitor-shade { background: radial-gradient(ellipse at 43% 43%, #21122c82 0%, #181120d8 61%, #140e1afa 100%) }
+  .monitor-caption { max-width: 33ch }
+}
+@media (max-height: 495px) {
+  .monitor-stage { padding-top: calc(max(9px, env(safe-area-inset-top)) + 52px); padding-bottom: max(9px,env(safe-area-inset-bottom)) }
+  .monitor-top { top: max(7px,env(safe-area-inset-top)) }
+  .monitor-rig { width: min(100%, max(252px,calc(175dvh - 264px))) }
+  .monitor-caption { margin-top: 5px; font-size: 11px }
+  .monitor-stand { height: max(17px,5dvh) }
+  .monitor-link, .monitor-magnify { min-height: 40px }
+}
+@media (scripting: none) { .monitor-view { display: none } }

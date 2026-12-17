@@ -2,19 +2,23 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#201a2a">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Комната Никиты. Сайты, Telegram-боты и CRM. Загляните на рабочий стол или включите вечерний свет.">
+  <meta name="description" content="Комната Никиты. Сайты, Telegram-боты и CRM. Загляните в монитор с витриной Эйдос или включите вечерний свет.">
   <title>Никита · Комната разработчика</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="room.jpg" as="image">
-  <link rel="stylesheet" href="room.css">
-  <script defer src="room.js"></script>
+  <link rel="stylesheet" href="room.css?v=eidos-monitor-1">
+  <script defer src="room.js?v=eidos-monitor-1"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="zoom-in" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 4.5 4.5m-9.1-12v5.8m-2.9-2.9h5.8"/></symbol>
+    <symbol id="zoom-out" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 4.5 4.5m-12-9.1h5.8"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93 6.35 6.35m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.73 13.88A9 9 0 0 1 10.1 3.27a9 9 0 1 0 10.63 10.61Z"/></symbol>
@@ -128,6 +132,7 @@
           <rect class="caret" x="226" y="497" width="3" height="6" fill="#efc7ff"/>
           <g class="dust" fill="#fff6d5"></g>
         </svg>
+        <button type="button" class="spot screen-launch" aria-label="Правый монитор: посмотреть витрину Эйдос" aria-haspopup="dialog" aria-controls="monitor-view"><span class="screen-label" aria-hidden="true">Посмотреть Эйдос <svg class="icon"><use href="#out"/></svg></span></button>
         <button type="button" class="spot self" data-sheet="about" aria-label="Персонаж: обо мне" aria-haspopup="dialog"><span class="pin"><span class="label">Обо мне</span></span></button>
         <button type="button" class="spot light" aria-label="Вечерний свет" aria-pressed="false"><span class="pin"><span class="label">Вечерний свет</span></span></button>
       </div>
@@ -143,13 +148,39 @@
       <button type="button" data-sheet="about" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Обо мне</button>
       <button type="button" data-sheet="brand" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#eidos"/></svg>Эйдос</button>
     </nav>
-    <noscript>Для взаимодействия с комнатой включите JavaScript в браузере.</noscript>
+    <noscript>Включите JavaScript для взаимодействия с комнатой или <a href="https://eidosbrand.ru/">откройте витрину Эйдос</a>.</noscript>
   </main>
-  <dialog aria-labelledby="sheet-title">
+  <dialog class="project-sheet" aria-labelledby="sheet-title">
     <article>
       <button type="button" class="exit" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
       <div class="detail"></div>
     </article>
+  </dialog>
+  <dialog id="monitor-view" class="monitor-view" aria-labelledby="monitor-title">
+    <div class="monitor-shade" aria-hidden="true"></div>
+    <div class="monitor-top">
+      <button class="monitor-return" type="button" autofocus><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg>В комнату</button>
+    </div>
+    <div class="monitor-stage">
+      <figure class="monitor-rig">
+        <h2 id="monitor-title" class="sr-only">Витрина Эйдос на рабочем мониторе</h2>
+        <div class="monitor-bezel">
+          <div class="monitor-panel">
+            <div class="monitor-chrome">
+              <div class="monitor-address"><span class="monitor-status" aria-hidden="true"></span><span>eidosbrand.ru</span></div>
+              <button type="button" class="monitor-magnify" aria-label="Увеличить снимок сайта" aria-pressed="false" aria-controls="monitor-screen" title="Увеличить снимок сайта"><svg class="icon" aria-hidden="true"><use href="#zoom-in"/></svg></button>
+              <a class="monitor-link" href="https://eidosbrand.ru/" target="_blank" rel="noopener noreferrer">Открыть сайт<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div class="monitor-screen" id="monitor-screen" tabindex="0" role="region" aria-label="Снимок главной страницы Эйдос">
+              <img src="eidos-preview.webp?v=eidos-monitor-1" width="1440" height="900" alt="Главная страница эйдос: витрина сменных вкладышей для Kindle" decoding="async" draggable="false">
+              <p class="monitor-image-error" hidden>Не удалось загрузить снимок. Витрина доступна по кнопке «Открыть сайт».</p>
+            </div>
+          </div>
+        </div>
+        <div class="monitor-stand" aria-hidden="true"></div>
+        <figcaption class="monitor-caption">Снимок сайта <span aria-hidden="true">·</span> Интерактивная витрина открывается по кнопке «Открыть сайт»</figcaption>
+      </figure>
+    </div>
   </dialog>
   <template id="about">
     <div class="detail-art avatar"></div>
