@@ -2,7 +2,6 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   const root = document.documentElement;
-  const motion = $('.motion');
   const scale = $('.scale');
   const light = $('.light');
   const sheet = $('.project-sheet');
@@ -15,15 +14,6 @@
     button.setAttribute('aria-label', text);
     button.title = text;
   };
-
-  function setMotion(paused) {
-    root.classList.toggle('paused', paused);
-    root.classList.toggle('opted-in', !paused && prefersStill.matches);
-    label(motion, paused ? 'Включить анимации' : 'Приостановить анимации');
-  }
-  setMotion(prefersStill.matches);
-  motion.addEventListener('click', () => setMotion(!root.classList.contains('paused')));
-  prefersStill.addEventListener('change', (event) => setMotion(event.matches));
 
   // Warm floating specks in the window light, in artwork coordinates.
   const dust = $('.dust');
@@ -94,7 +84,7 @@
   const collectionJump = $('.monitor-jump');
   const collectionLabel = $('.monitor-jump span');
   const historyKey = 'portfolioEidosMonitor';
-  const skipCamera = () => prefersStill.matches || root.classList.contains('paused') || !room.animate;
+  const skipCamera = () => prefersStill.matches || !room.animate;
   let shots = [];
   let wantsMonitor = false;
   let awaitingBack = false;

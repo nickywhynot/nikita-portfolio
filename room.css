@@ -45,8 +45,8 @@ header > *, .tools { pointer-events: auto }
 .hint svg { width: 18px; height: 18px; stroke: var(--accent) }
 .control, .exit { width: 44px; height: 44px; border-radius: 100%; transition: background .2s, transform .2s }
 .control svg { width: 18px; height: 18px }
-.scale, .paused .moving, .still, .closeup, .night, .evening .day { display: none }
-.paused .still, .evening .night { display: block }
+.scale, .closeup, .night, .evening .day { display: none }
+.evening .night { display: block }
 nav { display: none }
 .intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 noscript { position: absolute; z-index: 6; left: 10%; right: 10%; bottom: 20%; padding: 12px; background: var(--bg); text-align: center; border-radius: 12px }
@@ -232,12 +232,9 @@ article { position: relative }
   .copy h2 { padding-right: 36px }
 }
 @media (scripting: none) { .spot, .foot, nav { display: none } }
-/* An explicit play press can opt back into motion; system preference wins at load. */
-.paused .fx *, .paused dialog, .paused dialog::backdrop { animation-play-state: paused !important }
-.paused dialog,.paused dialog::backdrop { animation: none !important }
-.paused *, .paused *::before, .paused *::after { transition-duration: 0s !important }
+/* Honor the visitor’s system-level reduced-motion choice. */
 @media (prefers-reduced-motion: reduce) {
-  :root:not(.opted-in) *, :root:not(.opted-in) *::after, :root:not(.opted-in) *::before, :root:not(.opted-in) dialog::backdrop { animation: none !important; transition-duration: 0s !important }
+  :root *, :root *::after, :root *::before, :root dialog::backdrop { animation: none !important; transition-duration: 0s !important }
 }
 
 /* Desktop artwork reaches every edge; image and SVG use the same coordinates.
@@ -253,7 +250,7 @@ article { position: relative }
 
 /* A small launch label on the right monitor, without adding a third pin.
    Coordinates follow the same 1536 × 1024 plane as the artwork. */
-.screen-launch { left: 22.26%; top: 33.6%; width: 16.65%; height: 18.37%; cursor: zoom-in; min-width: 44px; min-height: 44px }
+.screen-launch { z-index: 2; left: 22.26%; top: 33.6%; width: 16.65%; height: 18.37%; cursor: zoom-in; min-width: 44px; min-height: 44px }
 .screen-launch::before {
   content: ""; position: absolute; inset: 3px; border-radius: 6px;
   opacity: 0; background: #d7bcff23; box-shadow: inset 0 0 0 1px #e6d2ff92, 0 0 18px #b58df05c;
@@ -282,7 +279,6 @@ article { position: relative }
 .monitor-open { overflow: hidden; overscroll-behavior: contain }
 main > header, main > .foot, main > nav, main > .intro { transition: opacity .25s ease }
 .monitor-open main > :is(header,.foot,nav,.intro) { opacity: 0; pointer-events: none }
-.monitor-open .fx * { animation-play-state: paused }
 .monitor-open .screen-launch::before, .monitor-open .screen-label { visibility: hidden }
 .monitor-view {
   inset: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100%; max-height: none;
