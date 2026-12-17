@@ -417,3 +417,37 @@ main > header, main > .foot, main > nav, main > .intro { transition: opacity .25
   .header-dials { gap: 5px }
   .header-dials .contact { font-size: 12px; padding: 0 8px; }
 }
+
+/* In a hand-held view the monitor becomes a taller physical screen. Only the
+   document inside it scrolls; the bezel, close button and controls stay put. */
+@media (orientation: portrait) and (max-width: 680px),
+       (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-width: 1024px) and (max-height: 520px) {
+  .monitor-view {
+    --handheld-top: calc(max(7px,env(safe-area-inset-top)) + 51px);
+    --handheld-bottom: max(8px,env(safe-area-inset-bottom));
+    --handheld-pane: max(200px,min(68dvh,calc(100dvh - var(--handheld-top) - var(--handheld-bottom) - 132px)));
+  }
+  .monitor-stage {
+    padding: var(--handheld-top) max(8px,env(safe-area-inset-right)) var(--handheld-bottom) max(8px,env(safe-area-inset-left));
+  }
+  .monitor-rig { width: 100%; max-width: 940px }
+  .monitor-bezel { padding: 5px 5px 10px; border-radius: 14px }
+  .monitor-panel { border-radius: 8px }
+  .monitor-view .eidos-screen > .monitor-screen,
+  .monitor-view .workspace-surface,
+  .monitor-view .workspace-browser { aspect-ratio: auto; height: var(--handheld-pane) }
+  .monitor-view .workspace-browser .workspace-preview,
+  .monitor-view .workspace-live { min-height: 0; height: 100% }
+  .monitor-view .workspace-live iframe { touch-action: auto }
+  .monitor-stand { height: clamp(16px,3.8dvh,28px) }
+  .monitor-caption { margin-top: 6px; font-size: 11px }
+}
+
+@media (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-width: 1024px) and (max-height: 520px) {
+  .monitor-view { --handheld-pane: max(125px,calc(100dvh - var(--handheld-top) - var(--handheld-bottom) - 92px)) }
+  .monitor-bezel { padding-bottom: 8px }
+  .monitor-view .monitor-chrome { min-height: 42px; padding-block: 0 }
+  .monitor-view .workspace-mode button { min-height: 31px }
+  .monitor-stand { height: clamp(12px,3dvh,17px) }
+  .monitor-caption { margin-top: 4px; max-width: none }
+}

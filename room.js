@@ -230,16 +230,46 @@
     const stageX = source.x - target.left;
     const stageY = source.y - target.top;
     const time = { duration: 780, fill: 'both' };
-    const travel = { ...time, easing: 'cubic-bezier(.27,.75,.19,1)' };
+    const ease = 'cubic-bezier(.27,.75,.19,1)';
+    let travel = { ...time, easing: ease };
+    const rest = 'translate(0px,0px) scale(1,1)';
+    let roomPath = [
+      { transformOrigin: '0 0', transform: rest },
+      { transformOrigin: '0 0', transform: `translate(${cameraX}px,${cameraY}px) scale(${sx},${sy})` },
+    ];
+    let rigPath = [
+      { transform: `translate(${stageX}px,${stageY}px) scale(${1/sx},${1/sy})` },
+      { transform: rest },
+    ];
+    if (getComputedStyle(monitor).getPropertyValue('--handheld-pane').trim() && Math.abs(Math.log(sx/sy)) > .19) {
+      // Zoom the photographed room uniformly, then let only the bezel grow
+      // into the handheld aspect ratio. The room must never stretch in flight.
+      const k = Math.min(sx, sy);
+      const handoff = {
+        x: target.left + (target.width - source.width * k) / 2,
+        y: target.top + (target.height - source.height * k) / 2,
+      };
+      const moveX = handoff.x - picture.left - (source.x - picture.left) * k;
+      const moveY = handoff.y - picture.top - (source.y - picture.top) * k;
+      const roomMove = `translate(${moveX}px,${moveY}px) scale(${k},${k})`;
+      travel = time;
+      roomPath = [
+        { ...roomPath[0], easing: ease },
+        { transformOrigin: '0 0', transform: roomMove, offset: .62 },
+        { transformOrigin: '0 0', transform: roomMove },
+      ];
+      rigPath = [
+        { ...rigPath[0], easing: ease },
+        {
+          transform: `translate(${handoff.x - target.left}px,${handoff.y - target.top}px) scale(${k/sx},${k/sy})`,
+          offset: .62, easing: 'cubic-bezier(.19,.62,.32,1)',
+        },
+        { transform: rest },
+      ];
+    }
     shots = [
-      room.animate([
-        { transformOrigin: '0 0', transform: 'translate(0px,0px) scale(1,1)' },
-        { transformOrigin: '0 0', transform: `translate(${cameraX}px,${cameraY}px) scale(${sx},${sy})` },
-      ], travel),
-      rig.animate([
-        { transform: `translate(${stageX}px,${stageY}px) scale(${1/sx},${1/sy})` },
-        { transform: 'translate(0px,0px) scale(1,1)' },
-      ], travel),
+      room.animate(roomPath, travel),
+      rig.animate(rigPath, travel),
       rig.animate([
         { opacity: 0 }, { opacity: 0, offset: .19 }, { opacity: 1, offset: .82 }, { opacity: 1 },
       ], time),
