@@ -79,10 +79,9 @@
   const eidosScreen = $('.eidos-screen');
   const workspaceScreen = $('.workspace-view');
   const monitorTitle = $('#monitor-title');
-  const monitorBackText = $('.monitor-return span');
   const monitorNote = $('.monitor-note-main');
   const monitorInstruction = $('.monitor-note-tail');
-  const monitorBack = $('.monitor-return');
+  const monitorBack = $('.monitor-close');
   const rig = $('.monitor-rig');
   const bezel = $('.monitor-bezel');
   const monitorScreen = $('.monitor-screen');
@@ -195,9 +194,6 @@
       $('.monitor-shade').animate([
         { opacity: 0 }, { opacity: 0, offset: .09 }, { opacity: 1, offset: .86 }, { opacity: 1 },
       ], time),
-      $('.monitor-top').animate([
-        { opacity: 0 }, { opacity: 0, offset: .47 }, { opacity: 1, offset: .82 }, { opacity: 1 },
-      ], time),
     ];
   }
 
@@ -231,7 +227,6 @@
     const project = workspace.get(next.project);
     eidosScreen.hidden = left;
     workspaceScreen.hidden = !left;
-    monitorBackText.textContent = project ? 'К проектам' : 'В комнату';
     monitorTitle.textContent = project ? `Проект: ${project.title}` : left ? 'Рабочий стол с проектами' : 'Витрина Эйдос на рабочем мониторе';
     monitorNote.textContent = left && !project ? 'Рабочий стол' : 'Снимок сайта';
     monitorInstruction.textContent = left && !project ? 'Откройте любой файл' : 'Листайте внутри монитора';
@@ -299,10 +294,10 @@
     applyRoute(next);
   }
 
-  function dismissMonitor() {
+  function dismissMonitor(closeAll = false) {
     if (!wantsMonitor || awaitingBack) return;
     const outgoing = activeRoute;
-    const parent = outgoing?.project ? deskRoute : null;
+    const parent = outgoing?.project && !closeAll ? deskRoute : null;
     const state = history.state;
     const owned = sameRoute(historyRoute(), outgoing);
     const nav = window.navigation;
@@ -343,7 +338,7 @@
   document.querySelectorAll('[data-open-workspace]').forEach((opener) =>
     opener.addEventListener('click', () => navigateMonitor(deskRoute, opener))
   );
-  monitorBack.addEventListener('click', dismissMonitor);
+  monitorBack.addEventListener('click', () => dismissMonitor(true));
   monitor.addEventListener('cancel', (event) => {
     event.preventDefault();
     dismissMonitor();

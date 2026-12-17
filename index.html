@@ -10,11 +10,11 @@
   <title>Никита · Комната разработчика</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="room.jpg" as="image">
-  <link rel="stylesheet" href="room.css?v=workspace-1">
+  <link rel="stylesheet" href="room.css?v=monitor-close-1">
   <link rel="stylesheet" href="workspace.css?v=workspace-demo-1">
   <script defer src="projects.js?v=workspace-1"></script>
   <script defer src="workspace.js?v=workspace-demo-1"></script>
-  <script defer src="room.js?v=workspace-demo-1"></script>
+  <script defer src="room.js?v=monitor-close-1"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -171,11 +171,9 @@
   </dialog>
   <dialog id="monitor-view" class="monitor-view" aria-labelledby="monitor-title">
     <div class="monitor-shade" aria-hidden="true"></div>
-    <div class="monitor-top">
-      <button class="monitor-return" type="button" autofocus><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg><span>В комнату</span></button>
-    </div>
     <div class="monitor-stage">
       <figure class="monitor-rig">
+        <button class="monitor-close" type="button" aria-label="Закрыть монитор" title="Закрыть монитор" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
         <h2 id="monitor-title" class="sr-only">Витрина Эйдос на рабочем мониторе</h2>
         <div class="monitor-bezel">
           <div class="monitor-panel">
