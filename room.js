@@ -91,6 +91,8 @@
   const monitorScreen = $('.monitor-screen');
   const monitorImage = $('.monitor-screen img');
   const magnify = $('.monitor-magnify');
+  const collectionJump = $('.monitor-jump');
+  const collectionLabel = $('.monitor-jump span');
   const historyKey = 'portfolioEidosMonitor';
   const skipCamera = () => prefersStill.matches || root.classList.contains('paused') || !room.animate;
   let shots = [];
@@ -99,28 +101,50 @@
   let transition = 0;
   let openedAt = null;
 
-  function setImageZoom(on) {
+  function collectionOffset() {
+    const sourceY = Number(monitorImage.dataset.collectionY);
+    const ratio = monitorImage.clientHeight / monitorImage.naturalHeight;
+    const max = monitorScreen.scrollHeight - monitorScreen.clientHeight;
+    if (!sourceY || !Number.isFinite(ratio)) return 0;
+    return Math.max(0, Math.min(max, Math.round(sourceY * ratio) - 6));
+  }
+
+  function refreshCollectionJump() {
+    if (!monitor.open || monitorImage.hidden) return;
+    const stop = collectionOffset();
+    const reached = stop > 0 && monitorScreen.scrollTop >= stop - 2;
+    const direction = reached ? 'up' : 'down';
+    collectionJump.disabled = stop <= 0;
+    if (collectionJump.dataset.direction === direction) return;
+    collectionJump.dataset.direction = direction;
+    collectionLabel.textContent = reached ? 'В начало' : 'К коллекции';
+  }
+
+  function setImageZoom(on, reset = false) {
     const centerX = (monitorScreen.scrollLeft + monitorScreen.clientWidth / 2) / Math.max(1, monitorImage.clientWidth);
-    const centerY = (monitorScreen.scrollTop + monitorScreen.clientHeight / 2) / Math.max(1, monitorImage.clientHeight);
+    const readingY = monitorScreen.scrollTop / Math.max(1, monitorImage.clientHeight);
     monitorScreen.classList.toggle('is-magnified', on);
     magnify.setAttribute('aria-pressed', String(on));
     magnify.querySelector('use').setAttribute('href', on ? '#zoom-out' : '#zoom-in');
     label(magnify, on ? 'Показать снимок целиком по ширине' : 'Увеличить снимок сайта');
-    if (on) {
-      monitorScreen.scrollLeft = centerX * monitorImage.clientWidth - monitorScreen.clientWidth / 2;
-      monitorScreen.scrollTop = centerY * monitorImage.clientHeight - monitorScreen.clientHeight / 2;
-    } else {
-      monitorScreen.scrollLeft = 0;
-      monitorScreen.scrollTop = 0;
-    }
+    monitorScreen.scrollLeft = on && !reset ? centerX * monitorImage.clientWidth - monitorScreen.clientWidth / 2 : 0;
+    monitorScreen.scrollTop = reset ? 0 : readingY * monitorImage.clientHeight;
+    refreshCollectionJump();
   }
   magnify.addEventListener('click', () => setImageZoom(!monitorScreen.classList.contains('is-magnified')));
+  monitorScreen.addEventListener('scroll', refreshCollectionJump, { passive: true });
+  collectionJump.addEventListener('click', () => {
+    const top = collectionJump.dataset.direction === 'up' ? 0 : collectionOffset();
+    monitorScreen.scrollTo({ left: 0, top, behavior: skipCamera() ? 'auto' : 'smooth' });
+  });
 
   function imageFailed() {
     monitorImage.hidden = true;
     magnify.disabled = true;
+    collectionJump.disabled = true;
     $('.monitor-image-error').hidden = false;
   }
+  monitorImage.addEventListener('load', refreshCollectionJump);
   monitorImage.addEventListener('error', imageFailed);
 
   function cameraStart() {
@@ -179,7 +203,7 @@
     root.classList.add('monitor-open');
     monitor.showModal();
     openedAt = [window.innerWidth, window.innerHeight];
-    setImageZoom(false);
+    setImageZoom(false, true);
     if (monitorImage.complete && !monitorImage.naturalWidth) imageFailed();
     if (!instant && !skipCamera()) cameraStart();
     monitorBack.focus({ preventScroll: true });
@@ -240,6 +264,7 @@
   });
   window.addEventListener('resize', () => {
     if (!monitor.open || !openedAt) return;
+    refreshCollectionJump();
     if (Math.abs(window.innerWidth - openedAt[0]) > 25 || Math.abs(window.innerHeight - openedAt[1]) > 45) {
       resetCameraWhenNeeded();
     }

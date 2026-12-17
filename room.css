@@ -251,8 +251,8 @@ article { position: relative }
 }
 
 
-/* No extra pin: the actual monitor surface is the trigger. Coordinates follow
-   the 1536 × 1024 original and the same scaling rules as the artwork. */
+/* A small launch label on the right monitor, without adding a third pin.
+   Coordinates follow the same 1536 × 1024 plane as the artwork. */
 .screen-launch { left: 22.26%; top: 33.6%; width: 16.65%; height: 18.37%; cursor: zoom-in; min-width: 44px; min-height: 44px }
 .screen-launch::before {
   content: ""; position: absolute; inset: 3px; border-radius: 6px;
@@ -260,22 +260,28 @@ article { position: relative }
   transition: opacity .25s ease; pointer-events: none
 }
 .screen-label {
-  position: absolute; left: 48%; top: -4px; display: flex; align-items: center; gap: 7px;
-  padding: 7px 10px 7px 12px; border-radius: 40px; background: #241a32f2; border: 1px solid #fff3;
-  box-shadow: 0 3px 14px #2214314f; font-size: 13px; font-weight: 580; white-space: nowrap;
-  opacity: 0; transform: translate(-50%, -90%); transition: opacity .22s, transform .22s; pointer-events: none
+  position: absolute; left: 50%; bottom: max(3px,4%); display: flex; justify-content: center; align-items: center; gap: 6px;
+  width: max-content; min-height: 24px; padding: 4px 9px 5px; border-radius: 18px; background: #281c3bf5; color: #fff9fd; border: 1px solid #e6ccffae;
+  box-shadow: 0 2px 8px #130a1fb0; font-size: clamp(11px,1.05cqw,14px); font-weight: 640; line-height: 1.12; white-space: nowrap;
+  transform: translateX(-50%); transition: background .22s, box-shadow .22s, color .22s
 }
-.screen-label .icon { width: 13px; height: 13px }
+.screen-label .icon { width: 12px; height: 12px }
 .screen-launch:focus-visible::before { opacity: 1 }
-.screen-launch:focus-visible .screen-label { opacity: 1; transform: translate(-50%, -100%) }
+.screen-launch:focus-visible .screen-label { color: #211533; background: #faf0ff; box-shadow: 0 1px 9px #25134666 }
 @media (hover: hover) {
   .screen-launch:hover::before { opacity: 1 }
-  .screen-launch:hover .screen-label { opacity: 1; transform: translate(-50%, -100%) }
+  .screen-launch:hover .screen-label { color: #211533; background: #faf0ff; box-shadow: 0 1px 9px #25134666 }
+}
+@container (max-width: 620px) {
+  .screen-label { min-width: 61px; width: 96%; min-height: 0; padding: 3px 4px; white-space: normal; text-align: center; font-size: clamp(9px, 2.45cqw, 11px); border-radius: 8px }
+  .screen-label .icon { display: none }
 }
 .screen-launch:active::before { opacity: 1 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .monitor-open { overflow: hidden; overscroll-behavior: contain }
+main > header, main > .foot, main > nav, main > .intro { transition: opacity .25s ease }
+.monitor-open main > :is(header,.foot,nav,.intro) { opacity: 0; pointer-events: none }
 .monitor-open .fx * { animation-play-state: paused }
 .monitor-open .screen-launch::before, .monitor-open .screen-label { visibility: hidden }
 .monitor-view {
@@ -304,7 +310,7 @@ article { position: relative }
   padding: calc(max(16px, env(safe-area-inset-top)) + 54px) max(16px, env(safe-area-inset-right))
     max(13px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))
 }
-.monitor-rig { width: min(1070px, 100%, max(286px,calc(167dvh - 254px))); margin: 0; position: relative; transform-origin: 0 0 }
+.monitor-rig { width: min(1070px, 100%, max(286px,calc(160dvh - 285px))); margin: 0; position: relative; transform-origin: 0 0 }
 .monitor-bezel {
   position: relative; padding: clamp(5px,1vw,12px) clamp(5px,1vw,12px) clamp(10px,1.5vw,19px);
   border: 1px solid #9182a2; border-bottom-color: #3c3048; border-radius: clamp(12px,1.6vw,23px);
@@ -315,7 +321,7 @@ article { position: relative }
   content: ""; position: absolute; bottom: 4px; right: 7.3%; width: 4px; height: 4px; border-radius: 50%;
   background: #dabcff; box-shadow: 0 0 6px #b692ff
 }
-.monitor-panel { min-width: 0; overflow: hidden; border-radius: clamp(6px,1vw,12px); border: 1px solid #110f15; background: #191420; box-shadow: 0 0 0 1px #c3adcf22 }
+.monitor-panel { container-type: inline-size; min-width: 0; overflow: hidden; border-radius: clamp(6px,1vw,12px); border: 1px solid #110f15; background: #191420; box-shadow: 0 0 0 1px #c3adcf22 }
 .monitor-chrome {
   display: flex; align-items: center; gap: clamp(3px,.8vw,11px); padding: 3px clamp(4px,.9vw,11px);
   border-bottom: 1px solid #3c3444; background: linear-gradient(180deg,#302938,#251f2d)
@@ -327,13 +333,20 @@ article { position: relative }
 }
 .monitor-address span + span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .monitor-status { flex: 0 0 5px; height: 5px; border-radius: 50%; background: #c9abeb; opacity: .8 }
-.monitor-link, .monitor-magnify { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; min-height: 44px; transition: background .2s }
+.monitor-link, .monitor-magnify, .monitor-jump { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; min-height: 44px; transition: background .2s }
 .monitor-link { padding: 0 clamp(5px,.9vw,12px); gap: 5px; color: #fff3ff; font-weight: 650; font-size: clamp(11px,1.8vw,13px) }
+.monitor-jump {
+  gap: 5px; padding: 0 clamp(6px,.8vw,11px); margin-right: auto; min-width: 99px;
+  color: #eadcf6; font-size: clamp(11px,1.8vw,13px); font-weight: 580; white-space: nowrap
+}
+.monitor-jump .icon { width: 14px; height: 14px }
+.monitor-jump[data-direction="up"] .icon { transform: rotate(180deg) }
+.monitor-jump:disabled { opacity: .38; cursor: default }
 .monitor-link .icon { width: 13px; height: 13px }
 .monitor-magnify { width: 44px; color: #e5d7ee }
 .monitor-magnify .icon { width: 17px; height: 17px }
 .monitor-chrome :focus-visible { outline-offset: -2px }
-.monitor-screen { overflow: auto; width: 100%; aspect-ratio: 16 / 9; background: #1b1427; scrollbar-width: thin; scrollbar-color: #80718b #251d2d; overscroll-behavior: contain }
+.monitor-screen { overflow: auto; touch-action: pan-x pan-y pinch-zoom; -webkit-overflow-scrolling: touch; width: 100%; aspect-ratio: 16 / 9; background: #1b1427; scrollbar-width: thin; scrollbar-color: #80718b #251d2d; overscroll-behavior: contain }
 .monitor-screen:focus-visible { outline: 2px solid #dac1ff; outline-offset: -2px }
 .monitor-screen img { display: block; width: 100%; max-width: none; height: auto; user-select: none; -webkit-user-select: none }
 .monitor-screen.is-magnified img { width: max(149%, 780px) }
@@ -353,7 +366,14 @@ article { position: relative }
 .monitor-caption span { padding: 0 4px; opacity: .62 }
 @media (hover: hover) {
   .monitor-return:hover { background: #392940 }
-  .monitor-link:hover, .monitor-magnify:hover { background: #f5d6ff17 }
+  .monitor-link:hover, .monitor-magnify:hover, .monitor-jump:not(:disabled):hover { background: #f5d6ff17 }
+}
+@container (max-width: 434px) {
+  .monitor-address { display: none }
+}
+@container (max-width: 270px) {
+  .monitor-jump { min-width: 0; padding: 0 5px; gap: 4px }
+  .monitor-jump .icon { width: 12px }
 }
 @media (max-width: 530px) {
   .monitor-shade { background: radial-gradient(ellipse at 43% 43%, #21122c82 0%, #181120d8 61%, #140e1afa 100%) }
@@ -362,9 +382,9 @@ article { position: relative }
 @media (max-height: 495px) {
   .monitor-stage { padding-top: calc(max(9px, env(safe-area-inset-top)) + 52px); padding-bottom: max(9px,env(safe-area-inset-bottom)) }
   .monitor-top { top: max(7px,env(safe-area-inset-top)) }
-  .monitor-rig { width: min(100%, max(252px,calc(175dvh - 264px))) }
+  .monitor-rig { width: min(100%, max(252px,calc(164dvh - 280px))) }
   .monitor-caption { margin-top: 5px; font-size: 11px }
   .monitor-stand { height: max(17px,5dvh) }
-  .monitor-link, .monitor-magnify { min-height: 40px }
+  .monitor-link, .monitor-magnify, .monitor-jump { min-height: 40px }
 }
 @media (scripting: none) { .monitor-view { display: none } }
