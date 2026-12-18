@@ -93,7 +93,7 @@
     }
     files.append(allFiles);
 
-    const categoryOrder = ['Отели', 'Бани и спа', 'Рестораны', 'Медицина', 'Красота', 'Мероприятия', 'Дом и мебель', 'Авто', 'Образование', 'Спорт', 'Сервисы'];
+    const categoryOrder = ['Отели', 'Путешествия', 'Бани и спа', 'Рестораны', 'Медицина', 'Красота', 'Мероприятия', 'Дом и мебель', 'Авто', 'Образование', 'Спорт', 'Сервисы'];
     const totals = new Map();
     for (const { category } of projects.values()) {
       if (category) totals.set(category, (totals.get(category) ?? 0) + 1);

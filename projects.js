@@ -16,6 +16,21 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "alextravel-redesign",
+    "title": "Алекс Тур",
+    "category": "Путешествия",
+    "summary": "Концепт сайта турагентства: направления и подбор тура из Тюмени",
+    "url": "https://nickywhynot.github.io/alextravel-redesign/",
+    "shots": [
+      {
+        "src": "projects/alextravel-redesign.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Обложка концепта «Алекс Тур»: Турецкая Ривьера"
+      }
+    ]
+  },
+  {
     "id": "vkipo-redesign",
     "title": "КИПО",
     "category": "Образование",
