@@ -11,9 +11,9 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="room.jpg" as="image">
   <link rel="stylesheet" href="room.css?v=monitor-mobile-1">
-  <link rel="stylesheet" href="workspace.css?v=workspace-demo-1">
-  <script defer src="projects.js?v=workspace-1"></script>
-  <script defer src="workspace.js?v=workspace-demo-1"></script>
+  <link rel="stylesheet" href="workspace.css?v=niche-1">
+  <script defer src="projects.js?v=niche-1"></script>
+  <script defer src="workspace.js?v=niche-1"></script>
   <script defer src="room.js?v=monitor-mobile-1"></script>
 </head>
 <body>
@@ -209,6 +209,7 @@
                 </label>
               </div>
               <section class="workspace-surface" aria-label="Рабочий стол с проектами">
+                <nav class="workspace-filters" aria-label="Категории проектов"></nav>
                 <div class="workspace-files-scroll" tabindex="0" role="region" aria-label="Файлы с проектами, список с прокруткой">
                   <div class="workspace-files"></div>
                   <p class="workspace-empty" hidden></p>
@@ -228,6 +229,7 @@
                     <button class="workspace-mode-shot" type="button" aria-controls="workspace-preview" aria-pressed="false">Снимок</button>
                   </div>
                   <span class="workspace-mode-help"></span>
+                  <a class="workspace-inquiry" target="_blank" rel="noopener noreferrer">Хочу похожий сайт<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
                 </div>
                 <div class="workspace-live" id="workspace-live" hidden>
                   <span class="workspace-loading" role="status" hidden>Открываю демо…</span>

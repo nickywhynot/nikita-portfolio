@@ -1,6 +1,21 @@
 /* Снимки опубликованных концептов. Оригинальные демо открываются отдельно. */
 window.PORTFOLIO_PROJECTS = [
   {
+    "id": "laguna-redesign",
+    "title": "Лагуна. Вечер",
+    "category": "Отели",
+    "summary": "Концепт сайта спа-отеля: номера, даты заезда и спа",
+    "url": "https://nickywhynot.github.io/laguna-redesign/",
+    "shots": [
+      {
+        "src": "projects/laguna-redesign.webp",
+        "width": 1280,
+        "height": 1476,
+        "alt": "Снимок концепта сайта спа-отеля «Лагуна. Вечер»"
+      }
+    ]
+  },
+  {
     "id": "vkipo-redesign",
     "title": "КИПО",
     "category": "Образование",
@@ -18,7 +33,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "veranda-tuapse-redesign",
     "title": "Веранда",
-    "category": "Еда и отдых",
+    "category": "Рестораны",
     "summary": "Концепт сайта ресторана и меню",
     "url": "https://nickywhynot.github.io/veranda-tuapse-redesign/",
     "shots": [
@@ -33,7 +48,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "saunavtomske-redesign",
     "title": "Ибица, Сайгон и Куба",
-    "category": "Еда и отдых",
+    "category": "Бани и спа",
     "summary": "Выбор зала и предварительный расчёт",
     "url": "https://nickywhynot.github.io/saunavtomske-redesign/",
     "shots": [
@@ -48,7 +63,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "a2spa-redesign",
     "title": "A2SPA",
-    "category": "Красота и здоровье",
+    "category": "Бани и спа",
     "summary": "Главная, программы и сертификаты",
     "url": "https://nickywhynot.github.io/a2spa-redesign/",
     "shots": [
@@ -78,7 +93,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "a-clinic-redesign",
     "title": "A Clinic",
-    "category": "Красота и здоровье",
+    "category": "Медицина",
     "summary": "Каталог услуг клиники",
     "url": "https://nickywhynot.github.io/a-clinic-redesign/",
     "shots": [
@@ -93,7 +108,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "wunderkammer-redesign",
     "title": "Wunderkammer",
-    "category": "Красота и здоровье",
+    "category": "Красота",
     "summary": "Портфолио тату-студии и выбор мастера",
     "url": "https://nickywhynot.github.io/wunderkammer-redesign/",
     "shots": [
@@ -153,7 +168,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "artist-sochi-redesign",
     "title": "Artist.ru · Сочи",
-    "category": "Еда и отдых",
+    "category": "Мероприятия",
     "summary": "Каталог артистов и бриф",
     "url": "https://nickywhynot.github.io/artist-sochi-redesign/",
     "shots": [
@@ -168,7 +183,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "baltzdrav-redesign",
     "title": "БалтЗдрав",
-    "category": "Красота и здоровье",
+    "category": "Медицина",
     "summary": "Концепт сайта клиники",
     "url": "https://nickywhynot.github.io/baltzdrav-redesign/",
     "shots": [
@@ -183,7 +198,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "barviha-tomsk-redesign",
     "title": "Barvиха",
-    "category": "Еда и отдых",
+    "category": "Бани и спа",
     "summary": "Три зала и подбор сценария отдыха",
     "url": "https://nickywhynot.github.io/barviha-tomsk-redesign/",
     "shots": [
@@ -228,7 +243,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "estel-sadovaya-redesign",
     "title": "ESTEL на Садовой",
-    "category": "Красота и здоровье",
+    "category": "Красота",
     "summary": "Услуги салона и переход к записи",
     "url": "https://nickywhynot.github.io/estel-sadovaya-redesign/",
     "shots": [
@@ -258,7 +273,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "inlite-sochi",
     "title": "Инлайт",
-    "category": "Красота и здоровье",
+    "category": "Медицина",
     "summary": "Концепт сайта медицинского центра",
     "url": "https://nickywhynot.github.io/inlite-sochi/",
     "shots": [
@@ -288,7 +303,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "levobereg-tomsk-redesign",
     "title": "Левобережье",
-    "category": "Еда и отдых",
+    "category": "Бани и спа",
     "summary": "Фотоальбом и калькулятор отдыха",
     "url": "https://nickywhynot.github.io/levobereg-tomsk-redesign/",
     "shots": [
@@ -303,7 +318,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "loft-voice",
     "title": "Loft Voice",
-    "category": "Еда и отдых",
+    "category": "Мероприятия",
     "summary": "Концепт сайта площадки для мероприятий",
     "url": "https://nickywhynot.github.io/loft-voice/",
     "shots": [
@@ -333,7 +348,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "midekeya-ms",
     "title": "Мидекея МС",
-    "category": "Красота и здоровье",
+    "category": "Медицина",
     "summary": "Главная с фокусом на услуги клиники",
     "url": "https://nickywhynot.github.io/midekeya-ms/",
     "shots": [
@@ -363,7 +378,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "mos-strizhka-redesign",
     "title": "МОС Стрижка",
-    "category": "Красота и здоровье",
+    "category": "Красота",
     "summary": "Услуги, мастера и черновик заявки",
     "url": "https://nickywhynot.github.io/mos-strizhka-redesign/",
     "shots": [
@@ -378,7 +393,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "motchany-redesign",
     "title": "MOTCHANY",
-    "category": "Красота и здоровье",
+    "category": "Красота",
     "summary": "Выбор салона и услуги",
     "url": "https://nickywhynot.github.io/motchany-redesign/",
     "shots": [
@@ -423,7 +438,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "semashko-redesign",
     "title": "Санаторий им. Семашко",
-    "category": "Красота и здоровье",
+    "category": "Медицина",
     "summary": "Главная и поиск специалистов",
     "url": "https://nickywhynot.github.io/semashko-redesign/",
     "shots": [
@@ -453,7 +468,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "staroe-shale",
     "title": "Старое шале",
-    "category": "Еда и отдых",
+    "category": "Мероприятия",
     "summary": "Площадка для банкетов и подбор формата",
     "url": "https://nickywhynot.github.io/staroe-shale/",
     "shots": [
@@ -468,7 +483,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "usadba-zuevoy",
     "title": "Усадьба Прасковьи Зуевой",
-    "category": "Еда и отдых",
+    "category": "Мероприятия",
     "summary": "Залы для событий и форма заявки",
     "url": "https://nickywhynot.github.io/usadba-zuevoy/",
     "shots": [
@@ -483,7 +498,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "vse-svoi-krasnodar",
     "title": "Все свои!",
-    "category": "Красота и здоровье",
+    "category": "Медицина",
     "summary": "Концепт страницы стоматологии",
     "url": "https://nickywhynot.github.io/vse-svoi-krasnodar/",
     "shots": [
@@ -513,7 +528,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "znakomye-litsa",
     "title": "Знакомые лица",
-    "category": "Еда и отдых",
+    "category": "Мероприятия",
     "summary": "Подбор лофта для мероприятия",
     "url": "https://nickywhynot.github.io/znakomye-litsa/",
     "shots": [

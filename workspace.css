@@ -135,3 +135,36 @@
   .workspace-mode-row { gap: 7px }
   .workspace-mode button { min-height: 36px }
 }
+
+/* Categories are always visible above the project files. */
+.workspace-surface { grid-template-rows: auto minmax(0,1fr) auto }
+.workspace-filters {
+  display: flex; gap: 5px 6px; flex-wrap: wrap;
+  padding: clamp(5px,1.1cqw,12px) clamp(8px,2.4cqw,25px);
+  border-bottom: 1px solid #e9d8ff25; background: #19132284;
+}
+.workspace-filter {
+  display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+  min-height: 34px; padding: 3px 8px; border: 1px solid #dcbcf24d; border-radius: 7px;
+  color: #f5eafa; background: #382947; font-size: 12px; font-weight: 650; white-space: nowrap;
+}
+.workspace-filter small { font-size: .86em; opacity: .82; font-variant-numeric: tabular-nums }
+.workspace-filter:hover { border-color: #e4d3f6 }
+.workspace-filter[aria-pressed="true"] { color: #22162e; background: #e4d3f6; border-color: #e4d3f6 }
+.workspace-filter:focus-visible, .workspace-inquiry:focus-visible { outline: 2px solid #ffdfa8; outline-offset: -2px }
+.workspace-inquiry {
+  margin-left: auto; display: inline-flex; align-items: center; flex: 0 0 auto; gap: 5px;
+  border-radius: 6px; min-height: 34px; padding: 0 9px;
+  background: #ebd8a6; color: #2a1e2d; font-size: 12px; font-weight: 720; text-decoration: none; white-space: nowrap;
+}
+.workspace-inquiry .icon { width: 12px; height: 12px }
+.workspace-inquiry:hover { background: #ffebba }
+@container (max-width: 650px) {
+  .workspace-filters { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #877399 #2c2339; }
+  .workspace-filter { min-height: 38px; }
+  .workspace-mode-help { display: none; }
+}
+@container (max-width: 330px) {
+  .workspace-inquiry { padding-inline: 5px; font-size: 11px }
+  .workspace-inquiry .icon { display: none }
+}

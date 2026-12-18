@@ -33,6 +33,8 @@
     const files = $('.workspace-files');
     const folder = $('.workspace-files-scroll');
     const search = $('.workspace-search input');
+    const filters = $('.workspace-filters');
+    const inquiry = $('.workspace-inquiry');
     const count = $('.workspace-count');
     const empty = $('.workspace-empty');
     const zoom = $('.workspace-magnify');
@@ -51,6 +53,7 @@
     const plurals = new Intl.PluralRules('ru');
     const word = { one:'проект', few:'проекта', many:'проектов' };
     const normalize = (value) => String(value ?? '').normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g, 'е');
+    let selectedCategory = '';
     let active = null;
     let desktopScroll = 0;
     let mode = '';
@@ -90,18 +93,49 @@
     }
     files.append(allFiles);
 
+    const categoryOrder = ['Отели', 'Бани и спа', 'Рестораны', 'Медицина', 'Красота', 'Мероприятия', 'Дом и мебель', 'Авто', 'Образование', 'Спорт', 'Сервисы'];
+    const totals = new Map();
+    for (const { category } of projects.values()) {
+      if (category) totals.set(category, (totals.get(category) ?? 0) + 1);
+    }
+    const filterButtons = new Map();
+    function addFilter(category, label, total) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'workspace-filter';
+      button.setAttribute('aria-pressed', String(!category));
+      const badge = document.createElement('small');
+      badge.textContent = total;
+      badge.setAttribute('aria-hidden', 'true');
+      button.append(label, badge);
+      button.addEventListener('click', () => {
+        if (selectedCategory === category) return;
+        filterButtons.get(selectedCategory).setAttribute('aria-pressed', 'false');
+        selectedCategory = category;
+        button.setAttribute('aria-pressed', 'true');
+        filterFiles();
+        folder.scrollTop = 0;
+      });
+      filterButtons.set(category, button);
+      filters.append(button);
+    }
+    addFilter('', 'Все', projects.size);
+    for (const category of new Set([...categoryOrder, ...totals.keys()])) {
+      if (totals.has(category)) addFilter(category, category, totals.get(category));
+    }
+
     function filterFiles() {
       const query = normalize(search.value).trim().split(/\s+/).filter(Boolean);
       let shown = 0;
       for (const [id,file] of buttons) {
         const item = projects.get(id);
         const haystack = normalize([item.title,item.category,item.summary].join(' '));
-        const matched = query.every(term => haystack.includes(term));
+        const matched = (!selectedCategory || selectedCategory === item.category) && query.every(term => haystack.includes(term));
         file.hidden = !matched;
         if (matched) shown++;
       }
       count.textContent = `${shown} ${word[plurals.select(shown)] ?? 'проекта'}`;
-      empty.textContent = projects.size ? 'Ничего не нашлось. Попробуйте другое название или сферу.' : 'Список проектов не загрузился. Обновите страницу.';
+      empty.textContent = projects.size ? 'Ничего не нашлось. Измените запрос или выберите «Все».' : 'Список проектов не загрузился. Обновите страницу.';
       empty.hidden = shown > 0;
     }
     search.addEventListener('input', () => { filterFiles(); folder.scrollTop=0; });
@@ -240,6 +274,10 @@
       title.textContent = item.title;
       address.textContent = item.url.hostname + item.url.pathname;
       outbound.href = item.url.href;
+      const contact = new URL('https://t.me/nickywhynot');
+      contact.searchParams.set('text', `Привет, Ник! Понравился проект «${item.title}» в портфолио. Хочу обсудить похожий сайт.`);
+      inquiry.href = contact.href;
+      inquiry.setAttribute('aria-label', `Обсудить сайт по примеру «${item.title}» в Telegram`);
       preview.setAttribute('aria-label', `Снимки проекта «${item.title}», доступны для прокрутки`);
       selectMode('live', item);
       return previous;
