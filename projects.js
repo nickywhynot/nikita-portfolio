@@ -91,6 +91,21 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "glazcentre-redesign",
+    "title": "ГлазЦентр",
+    "category": "Медицина",
+    "summary": "Концепт сайта офтальмологической клиники: направления, врачи и переход к записи",
+    "url": "https://nickywhynot.github.io/glazcentre-redesign/",
+    "shots": [
+      {
+        "src": "projects/glazcentre-redesign.webp",
+        "width": 1280,
+        "height": 1476,
+        "alt": "Снимок концепта сайта офтальмологической клиники «ГлазЦентр»"
+      }
+    ]
+  },
+  {
     "id": "a-clinic-redesign",
     "title": "A Clinic",
     "category": "Медицина",
