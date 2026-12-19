@@ -31,6 +31,21 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "mytours-redesign",
+    "title": "МайТурс",
+    "category": "Путешествия",
+    "summary": "Турагентство из Тюмени: журнальная обложка, направления по городам вылета и подбор тура",
+    "url": "https://nickywhynot.github.io/mytours-redesign/",
+    "shots": [
+      {
+        "src": "projects/mytours-redesign.jpg",
+        "width": 1440,
+        "height": 900,
+        "alt": "Обложка концепта «МайТурс»: Стамбул из Тюмени"
+      }
+    ]
+  },
+  {
     "id": "alextravel-redesign",
     "title": "Алекс Тур",
     "category": "Путешествия",
