@@ -1,6 +1,21 @@
 /* Снимки опубликованных концептов. Оригинальные демо открываются отдельно. */
 window.PORTFOLIO_PROJECTS = [
   {
+    "id": "avanpost-redesign",
+    "title": "Аванпост",
+    "category": "Сервисы",
+    "summary": "Концепт сайта охранной компании: интерактивная иллюстрация и сравнение вариантов охраны",
+    "url": "https://nickywhynot.github.io/avanpost-redesign/",
+    "shots": [
+      {
+        "src": "projects/avanpost-redesign.webp",
+        "width": 1500,
+        "height": 943,
+        "alt": "Обложка концепта сайта ЧОП «Аванпост»"
+      }
+    ]
+  },
+  {
     "id": "laguna-redesign",
     "title": "Лагуна. Вечер",
     "category": "Отели",
