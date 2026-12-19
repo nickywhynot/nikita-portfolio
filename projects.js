@@ -76,51 +76,6 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "veranda-tuapse-redesign",
-    "title": "Веранда",
-    "category": "Рестораны",
-    "summary": "Концепт сайта ресторана и меню",
-    "url": "https://nickywhynot.github.io/veranda-tuapse-redesign/",
-    "shots": [
-      {
-        "src": "projects/veranda-tuapse-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Веранда"
-      }
-    ]
-  },
-  {
-    "id": "saunavtomske-redesign",
-    "title": "Ибица, Сайгон и Куба",
-    "category": "Бани и спа",
-    "summary": "Выбор зала и предварительный расчёт",
-    "url": "https://nickywhynot.github.io/saunavtomske-redesign/",
-    "shots": [
-      {
-        "src": "projects/saunavtomske-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Ибица, Сайгон и Куба"
-      }
-    ]
-  },
-  {
-    "id": "a2spa-redesign",
-    "title": "A2SPA",
-    "category": "Бани и спа",
-    "summary": "Главная, программы и сертификаты",
-    "url": "https://nickywhynot.github.io/a2spa-redesign/",
-    "shots": [
-      {
-        "src": "projects/a2spa-redesign.webp",
-        "width": 1152,
-        "height": 1328,
-        "alt": "Снимок редизайна: A2SPA"
-      }
-    ]
-  },
-  {
     "id": "avtopokras78",
     "title": "АвтоПокрас78",
     "category": "Авто",
@@ -147,96 +102,6 @@ window.PORTFOLIO_PROJECTS = [
         "width": 1280,
         "height": 1476,
         "alt": "Снимок концепта сайта офтальмологической клиники «ГлазЦентр»"
-      }
-    ]
-  },
-  {
-    "id": "a-clinic-redesign",
-    "title": "A Clinic",
-    "category": "Медицина",
-    "summary": "Каталог услуг клиники",
-    "url": "https://nickywhynot.github.io/a-clinic-redesign/",
-    "shots": [
-      {
-        "src": "projects/a-clinic-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: A Clinic"
-      }
-    ]
-  },
-  {
-    "id": "wunderkammer-redesign",
-    "title": "Wunderkammer",
-    "category": "Красота",
-    "summary": "Портфолио тату-студии и выбор мастера",
-    "url": "https://nickywhynot.github.io/wunderkammer-redesign/",
-    "shots": [
-      {
-        "src": "projects/wunderkammer-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Wunderkammer"
-      }
-    ]
-  },
-  {
-    "id": "mebel-made",
-    "title": "Мебель Мэйд · каталог",
-    "category": "Дом и мебель",
-    "summary": "Один из двух вариантов редизайна",
-    "url": "https://nickywhynot.github.io/mebel-made/",
-    "shots": [
-      {
-        "src": "projects/mebel-made.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Мебель Мэйд · каталог"
-      }
-    ]
-  },
-  {
-    "id": "mebel-made-redesign",
-    "title": "Мебель Мэйд · концепт",
-    "category": "Дом и мебель",
-    "summary": "Альтернативный вариант редизайна",
-    "url": "https://nickywhynot.github.io/mebel-made-redesign/",
-    "shots": [
-      {
-        "src": "projects/mebel-made-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Мебель Мэйд · концепт"
-      }
-    ]
-  },
-  {
-    "id": "yashkaf",
-    "title": "ЯШКАФ",
-    "category": "Дом и мебель",
-    "summary": "Шкафы на заказ",
-    "url": "https://nickywhynot.github.io/yashkaf/",
-    "shots": [
-      {
-        "src": "projects/yashkaf.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: ЯШКАФ"
-      }
-    ]
-  },
-  {
-    "id": "artist-sochi-redesign",
-    "title": "Artist.ru · Сочи",
-    "category": "Мероприятия",
-    "summary": "Каталог артистов и бриф",
-    "url": "https://nickywhynot.github.io/artist-sochi-redesign/",
-    "shots": [
-      {
-        "src": "projects/artist-sochi-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Artist.ru · Сочи"
       }
     ]
   },
@@ -376,51 +241,6 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "loft-voice",
-    "title": "Loft Voice",
-    "category": "Мероприятия",
-    "summary": "Концепт сайта площадки для мероприятий",
-    "url": "https://nickywhynot.github.io/loft-voice/",
-    "shots": [
-      {
-        "src": "projects/loft-voice.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Loft Voice"
-      }
-    ]
-  },
-  {
-    "id": "mega-fit",
-    "title": "MegaFit",
-    "category": "Спорт",
-    "summary": "Концепт сайта фитнес-клуба",
-    "url": "https://nickywhynot.github.io/mega-fit/",
-    "shots": [
-      {
-        "src": "projects/mega-fit.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: MegaFit"
-      }
-    ]
-  },
-  {
-    "id": "midekeya-ms",
-    "title": "Мидекея МС",
-    "category": "Медицина",
-    "summary": "Главная с фокусом на услуги клиники",
-    "url": "https://nickywhynot.github.io/midekeya-ms/",
-    "shots": [
-      {
-        "src": "projects/midekeya-ms.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Мидекея МС"
-      }
-    ]
-  },
-  {
     "id": "milana",
     "title": "Милана",
     "category": "Отели",
@@ -451,21 +271,6 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "motchany-redesign",
-    "title": "MOTCHANY",
-    "category": "Красота",
-    "summary": "Выбор салона и услуги",
-    "url": "https://nickywhynot.github.io/motchany-redesign/",
-    "shots": [
-      {
-        "src": "projects/motchany-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: MOTCHANY"
-      }
-    ]
-  },
-  {
     "id": "plaza-gel",
     "title": "PLAZAGEL",
     "category": "Отели",
@@ -492,21 +297,6 @@ window.PORTFOLIO_PROJECTS = [
         "width": 1280,
         "height": 1476,
         "alt": "Снимок редизайна: Pro Сервис"
-      }
-    ]
-  },
-  {
-    "id": "semashko-redesign",
-    "title": "Санаторий им. Семашко",
-    "category": "Медицина",
-    "summary": "Главная и поиск специалистов",
-    "url": "https://nickywhynot.github.io/semashko-redesign/",
-    "shots": [
-      {
-        "src": "projects/semashko-redesign.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Санаторий им. Семашко"
       }
     ]
   },
@@ -552,21 +342,6 @@ window.PORTFOLIO_PROJECTS = [
         "width": 1280,
         "height": 1476,
         "alt": "Снимок редизайна: Усадьба Прасковьи Зуевой"
-      }
-    ]
-  },
-  {
-    "id": "vse-svoi-krasnodar",
-    "title": "Все свои!",
-    "category": "Медицина",
-    "summary": "Концепт страницы стоматологии",
-    "url": "https://nickywhynot.github.io/vse-svoi-krasnodar/",
-    "shots": [
-      {
-        "src": "projects/vse-svoi-krasnodar.webp",
-        "width": 1280,
-        "height": 1476,
-        "alt": "Снимок редизайна: Все свои!"
       }
     ]
   },
