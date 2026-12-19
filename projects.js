@@ -31,6 +31,21 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "chemodan-tur-redesign",
+    "title": "Чемодан-Тур",
+    "category": "Путешествия",
+    "summary": "Главная турагентства с интерактивным 3D-чемоданом: его можно открыть и повернуть, чтобы рассмотреть остров",
+    "url": "https://nickywhynot.github.io/chemodan-tur-redesign/",
+    "shots": [
+      {
+        "src": "projects/chemodan-tur-redesign.jpg",
+        "width": 1440,
+        "height": 900,
+        "alt": "Обложка «Чемодан-Тур» с тропическим островом в чемодане"
+      }
+    ]
+  },
+  {
     "id": "mytours-redesign",
     "title": "МайТурс",
     "category": "Путешествия",
