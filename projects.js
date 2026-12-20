@@ -1,6 +1,21 @@
 /* Снимки опубликованных концептов. Оригинальные демо открываются отдельно. */
 window.PORTFOLIO_PROJECTS = [
   {
+    "id": "amsterdam-3d",
+    "title": "Амстердам",
+    "category": "Рестораны",
+    "summary": "Интерактивный 3D-домик под дождём: раскрытие фасада, выбор зала и галерея интерьеров",
+    "url": "https://nickywhynot.github.io/amsterdam-3d/",
+    "shots": [
+      {
+        "src": "projects/amsterdam-3d.jpg",
+        "width": 1440,
+        "height": 900,
+        "alt": "Вечерний фасад кафе «Амстердам» под дождём"
+      }
+    ]
+  },
+  {
     "id": "avanpost-redesign",
     "title": "Аванпост",
     "category": "Сервисы",
