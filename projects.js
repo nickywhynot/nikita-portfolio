@@ -181,6 +181,21 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "lorange-mirror",
+    "title": "L’Orange",
+    "category": "Красота",
+    "summary": "Концепт сайта студии красоты: интерактивное 3D-зеркало, 11 направлений и каталог услуг с ценами",
+    "url": "https://nickywhynot.github.io/lorange-mirror/",
+    "shots": [
+      {
+        "src": "projects/lorange-mirror.jpg",
+        "width": 1440,
+        "height": 900,
+        "alt": "Интерактивное зеркало в концепте сайта студии L’Orange"
+      }
+    ]
+  },
+  {
     "id": "estel-sadovaya-redesign",
     "title": "ESTEL на Садовой",
     "category": "Красота",
